@@ -1,0 +1,7 @@
+{
+  "case_id": "DEMO-1505-01",
+  "synthetic": true,
+  "note": "Synthetic error body shaped after the Jira EXPECTED line (error code + message only). Not captured from any Alpha environment.",
+  "expect": "compliant",
+  "body": {"success": false, "error": {"code": "ORDER_CANNOT_CANCEL", "message": "Đơn hàng không thể hủy ở trạng thái hiện tại"}}
+}

@@ -1,0 +1,31 @@
+{
+  "id": "qc",
+  "version": "1.1.0",
+  "title": "Quality control",
+  "requires": [],
+  "skills": [
+    "qc",
+    "pam-harness",
+    "pam-project-context",
+    "pam-qc-orchestrator",
+    "pam-qc-intake",
+    "pam-qc-requirement-gate",
+    "pam-qc-data-impact",
+    "pam-qc-system-impact",
+    "pam-qc-impact",
+    "pam-qc-test-planning",
+    "pam-qc-execution",
+    "pam-qc-evidence-review",
+    "pam-qc-handoff",
+    "pam-qc-test-card",
+    "pam-qc-lead",
+    "pam-qc-risk-model",
+    "pam-qc-exploration",
+    "pam-qc-branch-review",
+    "pam-qc-reporting",
+    "pam-tracker-reconciliation",
+    "pam-thread-investigator"
+  ],
+  "engine": "qc_harness.qc_team.routing",
+  "knowledge": "knowledge.jsonl"
+}

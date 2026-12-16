@@ -1,0 +1,88 @@
+# Acme Project Sources & Knowledge Registry
+projects:
+  ALPHA:
+    name: "Alpha B2B & Core"
+    jira_key: "ALPHA"
+    approved_root: "projects/Alpha"
+    spaces:
+      - "spaces/DEMOSPC0001"
+      - "spaces/DEMOSPC0002"
+      - "spaces/DEMOSPC0003"
+      - "spaces/DEMOSPC0004"
+    key_roles:
+      lead: "Alex Nguyen"
+      frontend: "Dana Pham"
+      backend: "Evan Vo"
+      qc: "Gary Do"
+
+  GAMMA:
+    name: "Gamma F&B POS & MiniApp"
+    jira_key: "GMX"
+    approved_root: "projects/GAMMA-FNB"
+    spaces:
+      - "spaces/DEMOSPC0005"
+      - "spaces/DEMOSPC0006"
+    key_roles:
+      lead: "Brian Tran"
+      pm_po: "Alex Nguyen"
+      qc: "Gary Do"
+
+  BETA_POS:
+    name: "Beta Retail POS"
+    jira_key: "BETAPOS"
+    approved_root: "projects/BETA-POS"
+    spaces:
+      - "spaces/DEMOSPC0007"
+      - "spaces/DEMOSPC0008"
+    key_roles:
+      lead: "Ivy Mai"
+      backend: "Evan Vo"
+      frontend: "Kai Phan"
+      qc: "Gary Do"
+      po: "Alex Nguyen"
+
+  BETA_LOYALTY:
+    name: "Beta Loyalty App & CMS"
+    jira_key: "BETALOYAL"
+    approved_root: "projects/BETA-Loyalty"
+    spaces:
+      - "spaces/DEMOSPC0009"
+
+  BETA_HRM:
+    name: "BETA HRM & Internal Operations"
+    jira_key: "BETAHRM"
+    approved_root: "projects/BETA HRM"
+    spaces:
+      - "spaces/DEMOSPC0010"
+    key_roles:
+      operations: "Hana Ly"
+
+  DELTA:
+    name: "Delta Platform"
+    jira_key: "DLT"
+    approved_root: "projects/Delta"
+    spaces:
+      - "spaces/DEMOSPC0011"
+    key_roles:
+      lead: "Alex Nguyen"
+
+  WEB_PORTAL:
+    name: "Web Portal"
+    jira_key: null
+    approved_root: "projects/Web-Portal"
+    spaces: []
+
+  GENERAL:
+    name: "General & Standup Meetings"
+    jira_key: "GEN"
+    approved_root: null
+    spaces:
+      - "spaces/DEMOSPC0012"
+      - "spaces/DEMOSPC0013"
+      - "spaces/DEMOSPC0014"
+      - "spaces/DEMOSPC0015"
+      - "spaces/DEMOSPC0016"
+      - "spaces/DEMOSPC0017"
+      - "spaces/DEMOSPC0022"  # Direct Message: Alex & Dana
+      - "spaces/DEMOSPC0023"  # Direct Message
+      - "spaces/DEMOSPC0024"  # Direct Message

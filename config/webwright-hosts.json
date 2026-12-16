@@ -1,0 +1,30 @@
+{
+  "_doc": "Allowlist host cho browser automation (Webwright/CUAWright) + mau host Production. Deny-by-default: host khong co trong 'projects' => UNKNOWN => dung; khop 'production' => PROD => dung.",
+  "_rule": "Them host moi: sua file nay VA guard cua du an (vd. envGuard.ts) VA o Moi truong trong README du an. Ban demo: moi ten mien la gia (example.*).",
+  "projects": {
+    "alpha": {
+      "envguard": "projects/Alpha/Automation/envGuard.ts",
+      "stg": [
+        "admin.alpha.stg.example.com",
+        "api.alpha.stg.example.com",
+        "identity.alpha.stg.example.com"
+      ],
+      "dev": [
+        "alpha.dev.example.com",
+        "api.alpha.dev.example.com"
+      ]
+    }
+  },
+  "production": {
+    "absolute": [
+      "\\.cloud\\.",
+      "\\.endpoint\\.",
+      "(^|\\.)example\\.org$"
+    ],
+    "unless_labelled": [
+      "(^|\\.)app\\.delta\\.example\\.com$",
+      "(^|\\.)beta\\.pos\\.example\\.net$"
+    ],
+    "_note": "absolute: khop la PROD. unless_labelled: chi PROD khi host KHONG mang nhan .dev./.stg. (ten mien dung chung PROD va DEV/STG)."
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ba",
+  "version": "1.0.0",
+  "title": "Business analysis",
+  "requires": ["qc"],
+  "skills": ["pam-ba-requirement", "pam-po-decision", "pam-critical-review", "pam-ba-spec-writing", "pam-ba-spec-review", "pam-po-release"],
+  "task_types": {
+    "REQUIREMENT_ANALYSIS": {
+      "signals": ["phân tích requirement", "phân tích yêu cầu", "review requirement", "requirement analysis", "đặc tả", "làm rõ yêu cầu"],
+      "steps": [
+        {"id": "load_context", "kind": "READ_ONLY", "skill": "pam-project-context"},
+        {"id": "analyse_requirement", "kind": "ANALYSIS", "skill": "pam-ba-requirement"},
+        {"id": "challenge_gaps", "kind": "ANALYSIS", "skill": "pam-critical-review"},
+        {"id": "list_open_questions", "kind": "ANALYSIS"},
+        {"id": "conclude", "kind": "CONCLUSION", "skill": "pam-qc-handoff"}
+      ],
+      "outcomes": ["REQUIREMENT_READY", "REQUIREMENT_GAPS_FOUND", "INSUFFICIENT_EVIDENCE"]
+    },
+    "PO_DECISION_SUPPORT": {
+      "signals": ["quyết định po", "po decision", "cần po chốt", "đánh đổi", "trade-off"],
+      "steps": [
+        {"id": "load_context", "kind": "READ_ONLY", "skill": "pam-project-context"},
+        {"id": "frame_decision", "kind": "ANALYSIS", "skill": "pam-po-decision"},
+        {"id": "assess_impact", "kind": "ANALYSIS", "skill": "pam-qc-impact"},
+        {"id": "conclude", "kind": "CONCLUSION", "skill": "pam-qc-handoff"}
+      ],
+      "outcomes": ["RECOMMENDATION_READY", "NEEDS_OWNER_DECISION", "INSUFFICIENT_EVIDENCE"]
+    }
+  }
+}

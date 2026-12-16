@@ -1,0 +1,29 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+dist/
+build/
+*.egg-info/
+.DS_Store
+
+# runtime state of a deployment
+.pam/
+*.sqlite3
+*.sqlite3-*
+*.log
+
+# secrets never live in the repo
+.env*
+!.env.example
+credentials*
+client_secret*
+*.pem
+*.key
+token.json
+*storage-state*.json
+*.har
+
+# agent/editor local state
+.claude/
+.cc-writes/

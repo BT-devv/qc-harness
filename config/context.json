@@ -1,0 +1,100 @@
+{
+  "workspace": ".",
+  "approved_roots": [
+    "projects/Alpha",
+    "projects/GAMMA-FNB",
+    "projects/BETA-POS",
+    "projects/BETA HRM",
+    "projects/Delta",
+    "projects/Web-Portal",
+    "projects/BETA-Loyalty"
+  ],
+  "approved_files": [],
+  "external_ai_allowed": false,
+  "enabled": true,
+  "approval_basis": "Demo profile shipped with qc-harness",
+  "knowledge_db": ".pam/knowledge.sqlite3",
+  "formats": [
+    ".md",
+    ".txt"
+  ],
+  "max_file_bytes": 2000000,
+  "projects": {
+    "ALPHA": {
+      "root": "projects/Alpha",
+      "subtrees": [
+        "Requirement",
+        "TestCase",
+        "Documentation",
+        "FRS-Meinvoice"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    },
+    "GAMMA": {
+      "root": "projects/GAMMA-FNB",
+      "subtrees": [
+        "Requirement",
+        "TestCase"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    },
+    "BETA_POS": {
+      "root": "projects/BETA-POS",
+      "subtrees": [
+        "Requirement",
+        "Document",
+        "Test",
+        "TestCase"
+      ],
+      "files": [],
+      "baseline_files": [],
+      "governance_files": []
+    },
+    "BETA_HRM": {
+      "root": "projects/BETA HRM",
+      "subtrees": [
+        "Requirement",
+        "TestCase"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    },
+    "DELTA": {
+      "root": "projects/Delta",
+      "subtrees": [
+        "Requirement",
+        "TestCase"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    },
+    "WEB_PORTAL": {
+      "root": "projects/Web-Portal",
+      "subtrees": [
+        "Requirement",
+        "TestCase"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    },
+    "BETA_LOYALTY": {
+      "root": "projects/BETA-Loyalty",
+      "subtrees": [
+        "Requirement",
+        "TestCase",
+        "Documentation",
+        "UAT"
+      ],
+      "baseline_files": [],
+      "governance_files": [],
+      "files": []
+    }
+  }
+}

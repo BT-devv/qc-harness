@@ -1,0 +1,34 @@
+{
+  "case_id": "SYNTHETIC-TC1",
+  "project_id": "GAMMA",
+  "revision": "1",
+  "requirement_ids": [
+    "SYNTHETIC-R1"
+  ],
+  "title": "Synthetic double",
+  "preconditions": [
+    "fixture loaded"
+  ],
+  "role": "fixture-role",
+  "test_data_ref": "fixture:input=2",
+  "steps": [
+    "call local double(2)",
+    "compare exact value"
+  ],
+  "expected": "4",
+  "oracle_refs": [
+    "SYNTHETIC-R1"
+  ],
+  "layer": "MODEL",
+  "environment": "OFFLINE",
+  "priority": "P2",
+  "dependencies": [],
+  "status": "NOT_RUN",
+  "evidence_ids": [],
+  "author_id": "fixture-designer",
+  "reviewer_id": "",
+  "oracle_status": "CONFIRMED",
+  "techniques": [
+    "EP"
+  ]
+}

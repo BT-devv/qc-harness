@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qc-harness"
+description = "Host-agnostic agent harness for QC work: task contracts, safety gates, verified knowledge and experience"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+dependencies = []
+dynamic = ["version"]
+
+[project.scripts]
+qc-harness = "qc_harness.__main__:main"
+pam = "qc_harness.__main__:main"
+
+[tool.setuptools.dynamic]
+version = { attr = "qc_harness.__version__" }
+
+[tool.setuptools.packages.find]
+include = ["qc_harness*"]
+# Must equal qc_harness.harness.boundary.OVERLAY_PACKAGES.
+exclude = []
+
+[tool.setuptools.package-data]
+qc_harness = ["packs/*/*.json", "packs/*/*.jsonl", "packs/*/agents/*.md", "packs/*/skills/*/SKILL.md", "packs/*/skills/*/references/*"]

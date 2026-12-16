@@ -1,0 +1,24 @@
+# Pam Report & Quality Contract Policy
+report_policy:
+  language: "vi"
+  default_depth: "STANDARD"
+  require_sources: true
+  min_timeline_events: 2
+  max_timeline_events: 10
+
+  vietnamese_section_titles:
+    summary: "Tóm tắt"
+    background: "Bối cảnh"
+    problem: "Vấn đề"
+    key_timeline: "Diễn biến quan trọng"
+    current_status: "Trạng thái hiện tại"
+    jira_coverage: "Jira / Requirement / Test Coverage"
+    impact: "Tác động"
+    user_action: "Việc tôi cần làm"
+    sources: "Nguồn"
+
+  quality_checks:
+    require_grounded_claims: true
+    block_unverified_absence: true
+    disallow_keyword_only_classification: true
+    block_unauthorized_dm_to_public: true

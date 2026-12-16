@@ -1,0 +1,31 @@
+{
+  "task_id": "DEMO-FEATURE_TEST",
+  "project_id": "GAMMA",
+  "project_root": "/srv/acme/projects/GAMMA-FNB",
+  "jira_project_key": "GMX",
+  "goal": "Synthetic fixture: bounded voucher behavior",
+  "task_type": "FEATURE_TEST",
+  "scope": [
+    "voucher"
+  ],
+  "exclusions": [
+    "real application"
+  ],
+  "actors": [
+    "fixture-role"
+  ],
+  "channel": "OFFLINE",
+  "environment_intent": "OFFLINE",
+  "allowed_sources": [
+    "SYNTHETIC-R1"
+  ],
+  "constraints": [
+    "synthetic only; no external effects"
+  ],
+  "dependencies": [],
+  "lead_id": "fixture-lead",
+  "created_at": "2026-10-25T00:00:00+00:00",
+  "feature_version": "UNKNOWN",
+  "approvals": [],
+  "schema_version": 3
+}

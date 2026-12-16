@@ -1,0 +1,13 @@
+{
+  "node_id": "fixture-input",
+  "module": "fixture",
+  "target": "fixture-output",
+  "edge_type": "DIRECT",
+  "reason": "local function output",
+  "source_refs": [
+    "SYNTHETIC-R1"
+  ],
+  "confidence": "HIGH",
+  "risk": "LOW",
+  "verification_status": "VERIFIED_FACT"
+}

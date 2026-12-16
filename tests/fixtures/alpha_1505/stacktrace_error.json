@@ -1,0 +1,8 @@
+{
+  "case_id": "DEMO-1505-02",
+  "synthetic": true,
+  "note": "Synthetic error body reproducing the Jira ACTUAL pattern (stackTrace field with internal frames). Not captured from any Alpha environment.",
+  "expect": "violation",
+  "body": {"success": false, "error": {"code": "BAD_REQUEST", "message": "Không thể hủy đơn",
+           "stackTrace": "   at Demo.Services.OrderService.Cancel(Guid id)\n   at Demo.Web.Filters.RequestFilter.OnExecuteAsync(RequestContext context)"}}
+}

@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "Tap scope OAuth ma Pam CAN de chay. `qc_harness.status` doi chieu file nay voi",
+    "`gws auth status` va bao thieu scope nao. KHONG chua gia tri secret.",
+    "",
+    "LY DO CO FILE NAY: `gws auth login --scopes ...` THAY tap scope dang luu,",
+    "khong cong them. Mot lan login cho tich hop khac se cuon di scope cua Pam.",
+    "Su co nay da xay ra 2 lan: giua 2026-10-29 va 2026-11-02 (mat scope Chat ->",
+    "sync AUTH loi 12/12 space, digest GWS_ERROR code 1), va 2026-11-03 (login chi",
+    "voi 3 scope Chat -> mat drive/spreadsheets/documents/...).",
+    "",
+    "KHI LOGIN LAI: phai truyen DAY DU danh sach duoi day trong mot lenh."
+  ],
+  "required": {
+    "chat_read": {
+      "scopes": [
+        "https://www.googleapis.com/auth/chat.spaces.readonly",
+        "https://www.googleapis.com/auth/chat.messages.readonly"
+      ],
+      "needed_by": "qc_harness.sync / qc_harness.google_chat — dong bo Google Chat vao .pam/chat.sqlite3",
+      "breaks_if_missing": "sync tra AUTH tren moi space; du lieu Chat khong moi"
+    },
+    "chat_send": {
+      "scopes": ["https://www.googleapis.com/auth/chat.messages.create"],
+      "needed_by": "qc_harness.monitoring.delivery — gui digest qua `gws chat spaces messages create`",
+      "breaks_if_missing": "digest FAILED voi GWS_ERROR code 1"
+    },
+    "drive": {
+      "scopes": [
+        "https://www.googleapis.com/auth/drive",
+        "https://www.googleapis.com/auth/spreadsheets",
+        "https://www.googleapis.com/auth/documents",
+        "https://www.googleapis.com/auth/presentations"
+      ],
+      "needed_by": "scripts/drive_document_sync.py — upload tai lieu, tao native Sheets/Docs",
+      "breaks_if_missing": "Drive sync khong upload/tao file duoc"
+    },
+    "other_integrations": {
+      "scopes": [
+        "https://www.googleapis.com/auth/calendar",
+        "https://www.googleapis.com/auth/gmail.modify",
+        "https://www.googleapis.com/auth/tasks",
+        "https://www.googleapis.com/auth/pubsub",
+        "https://www.googleapis.com/auth/cloud-platform"
+      ],
+      "needed_by": "cac tich hop owner da cap truoc do (ngoai pham vi QC)",
+      "breaks_if_missing": "tich hop tuong ung ngung chay",
+      "note": "cloud-platform va gmail.modify la scope rong; giu vi owner da cap. Bo duoc neu xac nhan khong dung."
+    }
+  },
+  "auto_added_by_cli": [
+    "openid",
+    "https://www.googleapis.com/auth/userinfo.email",
+    "https://www.googleapis.com/auth/userinfo.profile"
+  ],
+  "expected_account": "alex.nguyen@example.com",
+  "expected_keyring_backend": "file",
+  "expected_project_id": "qc-harness",
+  "last_verified": "2026-11-03"
+}

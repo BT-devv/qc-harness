@@ -1,0 +1,8 @@
+#!/bin/sh
+# Gate before every commit: secrets (scanner) + private data (leak check). Never bypass with --no-verify.
+set -e
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+PY="${PYTHON:-python3}"
+"$PY" -m qc_harness.security git-staged
+"$PY" -m qc_harness.security.leak . --staged

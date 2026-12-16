@@ -1,0 +1,14 @@
+{
+  "schema_version": 1,
+  "description": "Destination policy for qc_harness.security. Credentials always block. PII handling and unscannable formats depend on destination.",
+  "destinations": {
+    "git": {"pii": "block", "unscannable": "block"},
+    "drive": {"pii": "allow_in_project_scope", "unscannable": "block"},
+    "knowledge": {"pii": "allow_in_project_scope", "unscannable": "skip"},
+    "dataset": {"pii": "block", "unscannable": "block"}
+  },
+  "notes": {
+    "allow_in_project_scope": "PII is accepted only when the file lies inside a root listed in config/context.json approved_roots and the caller passes that project root.",
+    "unscannable": "block = refuse unless an APPROVED exception matches the exact file sha256; skip = do not ingest."
+  }
+}

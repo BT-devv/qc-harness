@@ -1,0 +1,5 @@
+{
+  "schema_version": 1,
+  "description": "Reviewed false positives. An entry suppresses a finding only when status=APPROVED, approved_by and reason are set, and sha256 equals the file's current content hash. Propose with `python -m qc_harness.security exception-propose`; only the owner sets APPROVED.",
+  "exceptions": []
+}

@@ -1,0 +1,154 @@
+# ==============================================================================
+# PAM AUTONOMOUS QC — IMMUTABLE PRODUCTION SAFETY & POLICY CONFIGURATION
+# Version: 1.0 (Admin Approved)
+# Fail-closed: Deny by default. Only explicitly approved targets permit execution.
+# ==============================================================================
+
+version: "1.0"
+policy_name: "pam-qa-safety-policy"
+
+# Core Invariant: Production is NEVER a test environment
+core_invariants:
+  production_never_test: true
+  deny_by_default: true
+  fail_closed_on_unknown: true
+  require_explicit_allow: true
+  block_external_ai_source_submission: true
+
+# Emergency Kill Switch
+kill_switch:
+  file_path: ".pam/qc_killswitch"
+  check_interval_seconds: 1
+
+# Production Blacklist Patterns (Any match results in HARD_DENIED)
+production_blacklist:
+  domains:
+    - "jira.example.com"
+    - "pos.example.com.vn"
+    - "api.example.com.vn"
+    - "example.com.vn"
+    - "prod.example.com"
+    # BETA POS PROD (BETA-POS/pos.*/docker-compose.beta-pos.yml, appsettings.BetaPos.json)
+    - "pos.betaretail.com"
+  regex_patterns:
+    - "^api\\.beta\\.pos\\.example\\.net$"
+    - "^.*\\.prod\\.example\\.com.*$"
+    - "^.*-prod\\..*$"
+    - "^.*production.*$"
+    - "^.*\\.example\\.com\\.vn.*$"
+  dangerous_ports:
+    - 22    # SSH
+    - 25    # SMTP
+    - 465   # SMTPS
+    - 587   # Submission
+    - 3306  # MySQL Production port
+    - 5432  # Postgres Production port
+    - 1433  # MS SQL Production port
+    - 6379  # Redis Production port
+    - 27017 # Mongo Production port
+
+# Approved Target Environments (Exact matches only)
+approved_targets:
+  ALPHA:
+    DEV:
+      hosts:
+        - "alpha-dev.internal.example.com"
+        - "127.0.0.1:3000"
+        - "localhost:3000"
+      schemes:
+        - "https"
+        - "http"
+      ports:
+        - 80
+        - 443
+        - 3000
+      approved_tenants:
+        - "tenant_alpha_test_01"
+        - "tenant_alpha_test_02"
+    STAGING:
+      hosts:
+        - "alpha-stg.internal.example.com"
+        - "admin.alpha.stg.example.com"
+        - "api.alpha.stg.example.com"
+      schemes:
+        - "https"
+      ports:
+        - 443
+      approved_tenants:
+        - "tenant_alpha_stg_01"
+
+  # Sua 2026-11-05 theo quyet dinh cua owner. Truoc do o day la
+  # "gamma-dev.internal.example.com" / "gamma-stg.internal.example.com" — hai ten KHONG xuat hien
+  # o bat ky tai lieu nao cua du an, nen cong pam.execution tu choi moi run tren host THAT.
+  # Nay dung dung hai host DEV ma AGENTS.md cua du an khai va suite dang dung.
+  # STAGING bi bo han: Gamma chua co host STG nao duoc khai (xem allowed_envs: [DEV] trong
+  # config/workspace.json). Co host STG thi them lai o CA HAI noi, dung them mot ben.
+  # Guard cua du an (VoucherSuite/envGuard.ts) phai BANG DUNG danh sach nay — co test canh o
+  # VoucherSuite/guard/host_guard.spec.ts.
+  GAMMA:
+    DEV:
+      confirmed_by: "Alex Nguyen (QC lead / PO)"
+      confirmed_at: "2026-11-05"
+      hosts:
+        - "admin.gamma.dev.example.com"
+        - "order.gamma.dev.example.com"
+      schemes:
+        - "https"
+      ports:
+        - 443
+      approved_tenants:
+        - "tenant_gamma_dev_01"
+
+  BETA_POS:
+    DEV:
+      # Owner (QC lead Alex Nguyen) xác nhận 29/10/2026 — DEV thật của BETA POS.
+      # "betapos-dev.internal.example.com" là hostname không hợp lệ, đã gỡ.
+      confirmed_by: "Alex Nguyen (QC lead)"
+      confirmed_at: "2026-10-29"
+      hosts:
+        - "pos.dev.app.delta.example.com"
+        - "api.pos.dev.app.delta.example.com"
+      schemes:
+        - "https"
+      ports:
+        - 443
+      approved_tenants:
+        - "tenant_beta_dev_01"
+    STAGING:
+      # Lấy từ cấu hình deploy STG của dự án (rule host của reverse proxy), khớp cấu hình app.
+      # Owner cho phép QC testing thông thường trên STAGING 29/10/2026.
+      # "betapos-stg.internal.example.com" không có trong cấu hình dự án, đã gỡ.
+      confirmed_by: "Alex Nguyen (QC lead)"
+      confirmed_at: "2026-10-29"
+      hosts:
+        - "stg.beta.pos.example.net"
+        - "api.stg.beta.pos.example.net"
+      schemes:
+        - "https"
+      ports:
+        - 443
+      approved_tenants:
+        - "tenant_beta_stg_01"
+
+# Operational Rate & Budget Limits
+budgets:
+  max_requests_per_run: 50
+  max_concurrency: 2
+  max_run_duration_seconds: 300
+  # Ngan sach rieng cho run o muc impact FULL: no phai snapshot moi diem tieu thu va thuong phai
+  # dung mot chuoi du lieu (don -> tach -> sua -> huy) cho tung case. Mot ngan sach cho ca hai muc
+  # nghia la run sau bi giet — do duoc 335s/300s trong dot nghiem thu 05/11/2026.
+  max_run_duration_seconds_full: 900
+  max_retries_per_step: 3
+  max_artifact_mb_per_run: 50
+  max_qc_db_mb: 500
+  min_disk_free_mb: 2048
+
+# Storage Quotas & Safe Retention Limits
+storage:
+  db_path: ".pam/qc.sqlite3"
+  artifacts_dir: ".pam/artifacts"
+  max_session_artifacts_mb: 50
+  max_total_artifacts_mb: 5120
+  protected_evidence_retention_days: -1  # Indefinite for active defect evidence
+  normal_evidence_retention_days: 14

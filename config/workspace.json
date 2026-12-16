@@ -1,0 +1,367 @@
+{
+  "schema_version": 1,
+  "workspace_id": "acme",
+  "display_name": "Acme",
+  "secret_dir": "~/.qc-harness-secrets",
+  "internal_domains": [
+    "example.com",
+    "example.org"
+  ],
+  "reviewers": [
+    "alex.nguyen"
+  ],
+  "default_user": "alex.nguyen@example.com",
+  "integrations": {
+    "jira": {
+      "enabled": true,
+      "domain": "https://jira.example.com",
+      "keychain_service": "acme-jira",
+      "keychain_account": "alex.nguyen"
+    },
+    "google_chat": {
+      "enabled": true,
+      "project": "qc-harness",
+      "notify_space": "spaces/DEMOSPC0014"
+    },
+    "google_drive": {
+      "enabled": true
+    },
+    "launch_agent": {
+      "label": "com.example.pam.sync"
+    }
+  },
+  "extra_jira_prefixes": [
+    "PROJ",
+    "BETAHRM"
+  ],
+  "projects": {
+    "ALPHA": {
+      "display_name": "Alpha B2B & WMS",
+      "jira_key": "ALPHA",
+      "doc_root": "Alpha",
+      "spaces": [
+        "spaces/DEMOSPC0001",
+        "spaces/DEMOSPC0002",
+        "spaces/DEMOSPC0003",
+        "spaces/DEMOSPC0022"
+      ],
+      "components": [
+        "Order Management",
+        "Payment",
+        "WMS"
+      ],
+      "jira_registry": true,
+      "text_patterns": [
+        "\\b(alpha|b2b|wms)\\b"
+      ],
+      "host_rules": {
+        "STAGING": ".stg."
+      },
+      "allowed_envs": [
+        "STAGING"
+      ],
+      "automation_dir": "Automation",
+      "extra_source_patterns": [
+        "AGENTS.md",
+        "HANDOFF_ALPHA_*.md",
+        "Automation/AGENTS.md",
+        "Automation/functional/web/helpers/*.ts"
+      ],
+      "task_state": true,
+      "owner_env_record": true
+    },
+    "GAMMA": {
+      "aliases": [
+        "GAMMA-FNB",
+        "GMX"
+      ],
+      "display_name": "Gamma F&B POS",
+      "jira_key": "GMX",
+      "doc_root": "GAMMA-FNB",
+      "spaces": [
+        "spaces/DEMOSPC0005",
+        "spaces/DEMOSPC0006"
+      ],
+      "components": [
+        "POS Terminal",
+        "MiniApp",
+        "Voucher"
+      ],
+      "jira_registry": true,
+      "text_patterns": [
+        "\\b(gamma|gmx|đồ\\s*uống|món\\s*ăn)\\b"
+      ],
+      "automation_dir": "VoucherSuite",
+      "allowed_envs": [
+        "DEV"
+      ],
+      "host_rules": {
+        "DEV": ".dev."
+      },
+      "task_state": true
+    },
+    "BETA_POS": {
+      "aliases": [
+        "BETA-POS",
+        "BETAPOS"
+      ],
+      "display_name": "Beta Retail POS",
+      "jira_key": "BETAPOS",
+      "doc_root": "BETA-POS",
+      "spaces": [
+        "spaces/DEMOSPC0007",
+        "spaces/DEMOSPC0008"
+      ],
+      "components": [
+        "Inventory",
+        "Report",
+        "Billing"
+      ],
+      "jira_registry": true,
+      "text_patterns": [
+        "\\b(beta\\s*pos|betapos|giá\\s*trị\\s*kho|tồn\\s*kho|phiếu\\s*nhập|kiểm\\s*kê)\\b"
+      ],
+      "automation_dir": "automation/ui",
+      "task_state": true
+    },
+    "BETA_HRM": {
+      "aliases": [
+        "BETA HRM",
+        "BETAHRM"
+      ],
+      "display_name": "Beta HRM & Operations",
+      "jira_key": "BHR",
+      "doc_root": "BETA HRM",
+      "spaces": [
+        "spaces/DEMOSPC0010"
+      ],
+      "components": [
+        "Timesheet",
+        "Commission"
+      ],
+      "jira_registry": true,
+      "text_patterns": [
+        "\\b(beta\\s*hrm|chấm\\s*công|hoa\\s*hồng)\\b"
+      ]
+    },
+    "DELTA": {
+      "aliases": [
+        "DLT"
+      ],
+      "display_name": "Delta",
+      "jira_key": "DLT",
+      "doc_root": "Delta",
+      "spaces": [
+        "spaces/DEMOSPC0011"
+      ],
+      "components": [
+        "Core"
+      ],
+      "jira_registry": true,
+      "text_patterns": [
+        "\\b(delta|dlt)\\b"
+      ]
+    },
+    "WEB_PORTAL": {
+      "aliases": [
+        "WEB-PORTAL"
+      ]
+    },
+    "BETA_LOYALTY": {
+      "automation_dir": "Automation",
+      "task_state": true
+    },
+    "OMEGA": {
+      "display_name": "Omega Operation",
+      "jira_key": "OMEGA",
+      "spaces": [
+        "spaces/DEMOSPC0018"
+      ],
+      "components": [
+        "Operation"
+      ],
+      "jira_registry": true
+    },
+    "FNB": {
+      "display_name": "Demo FnB Solutions",
+      "jira_key": "FNB",
+      "spaces": [
+        "spaces/DEMOSPC0019",
+        "spaces/DEMOSPC0020"
+      ],
+      "components": [
+        "POS Engine"
+      ],
+      "jira_registry": true
+    },
+    "CRM": {
+      "display_name": "Sigma CRM",
+      "jira_key": "CRM",
+      "spaces": [
+        "spaces/DEMOSPC0021"
+      ],
+      "components": [
+        "CRM Core"
+      ],
+      "jira_registry": true
+    }
+  },
+  "multi_project_spaces": {
+    "spaces/DEMOSPC0016": [
+      "ALPHA",
+      "BETA_POS"
+    ],
+    "spaces/DEMOSPC0015": [
+      "ALPHA",
+      "BETA_POS",
+      "GAMMA"
+    ],
+    "spaces/DEMOSPC0012": [
+      "ALPHA",
+      "BETA_POS",
+      "GAMMA",
+      "OMEGA"
+    ],
+    "spaces/DEMOSPC0013": [
+      "ALPHA",
+      "BETA_POS",
+      "GAMMA"
+    ],
+    "spaces/DEMOSPC0014": [
+      "ALPHA",
+      "BETA_POS",
+      "GAMMA"
+    ]
+  },
+  "people": {
+    "users/000000000000000000001": {
+      "name": "Alex Nguyen",
+      "email": "alex.nguyen@example.com",
+      "role": "Lead / PM / PO",
+      "is_current_user": true
+    },
+    "users/000000000000000000002": {
+      "name": "Dana Pham",
+      "email": "dana.pham@example.com",
+      "role": "Frontend Developer (Alpha)",
+      "is_current_user": false
+    },
+    "users/000000000000000000003": {
+      "name": "Brian Tran",
+      "email": "brian.tran@example.com",
+      "role": "Tech Lead / DevOps (Gamma / Infra)",
+      "is_current_user": false
+    },
+    "users/000000000000000000004": {
+      "name": "Evan Vo",
+      "email": "evan.vo@example.com",
+      "role": "Backend Developer (Alpha / BETA)",
+      "is_current_user": false
+    },
+    "users/000000000000000000005": {
+      "name": "Hana Ly",
+      "email": "hana.ly@example.com",
+      "role": "Operations & Project Coordinator",
+      "is_current_user": false
+    },
+    "users/000000000000000000006": {
+      "name": "Frank Ho",
+      "email": "frank.ho@example.com",
+      "role": "Director / Stakeholder",
+      "is_current_user": false
+    },
+    "users/000000000000000000007": {
+      "name": "Gary Do",
+      "email": "gary.do@example.com",
+      "role": "Senior QC / QA Lead",
+      "is_current_user": false
+    },
+    "users/000000000000000000008": {
+      "name": "Chris Le",
+      "email": "chris.le@example.com",
+      "role": "Developer (BETA POS)",
+      "is_current_user": false
+    },
+    "users/000000000000000000009": {
+      "name": "Ivy Mai",
+      "email": "ivy.mai@example.com",
+      "role": "Project Lead (BETA POS)",
+      "is_current_user": false
+    },
+    "users/000000000000000000010": {
+      "name": "Fireflies.ai Notetaker",
+      "email": "fireflies@meeting.bot",
+      "role": "Meeting Summary Bot",
+      "is_current_user": false
+    }
+  },
+  "member_aliases": {
+    "users/000000000000000000003": [
+      "Brian Tran",
+      "Brian Tran",
+      "Brian",
+      "brian.tran",
+      "briantran"
+    ],
+    "users/000000000000000000008": [
+      "Chris Le",
+      "Chris Le",
+      "Chris",
+      "chris.le",
+      "chrisle"
+    ],
+    "users/000000000000000000002": [
+      "Dana Pham",
+      "Dana Pham",
+      "Dana",
+      "dana.pham",
+      "danapham"
+    ],
+    "users/000000000000000000004": [
+      "Evan Vo",
+      "Evan Vo",
+      "Evan",
+      "Evan Vo",
+      "evan.vo",
+      "evanvo"
+    ],
+    "users/000000000000000000006": [
+      "Frank Ho",
+      "Frank",
+      "frank.ho"
+    ],
+    "users/000000000000000000007": [
+      "Gary Do",
+      "Gary",
+      "gary.do"
+    ],
+    "users/000000000000000000005": [
+      "Hana Ly",
+      "Hana",
+      "hana.ly"
+    ],
+    "users/000000000000000000009": [
+      "Ivy Mai",
+      "Ivy Mai",
+      "Ivy",
+      "ivy.mai"
+    ],
+    "users/000000000000000000001": [
+      "Alex Nguyen",
+      "Alex Nguyen",
+      "Alex",
+      "alex.nguyen"
+    ],
+    "users/all": [
+      "all",
+      "All",
+      "ALL",
+      "here",
+      "Here",
+      "HERE"
+    ]
+  },
+  "derived_spec_paths": [
+    "frs_alpha_b2b/"
+  ]
+}

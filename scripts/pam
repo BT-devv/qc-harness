@@ -1,0 +1,6 @@
+#!/bin/bash
+# Pam CLI for this source checkout; an installed package provides `pam` directly.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PYTHON="${ROOT}/.venv/bin/python3"
+[ -x "${PYTHON}" ] || PYTHON="python3"
+cd "${ROOT}" && exec "${PYTHON}" -m qc_harness "$@"

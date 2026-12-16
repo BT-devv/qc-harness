@@ -1,0 +1,7 @@
+{
+  "case_id": "DEMO-1505-03",
+  "synthetic": true,
+  "note": "Synthetic body where frame text leaks inside message without a stackTrace key.",
+  "expect": "violation",
+  "body": {"success": false, "error": {"code": "BAD_REQUEST", "message": "System.InvalidOperationException at Demo.Services.OrderService.Cancel(Guid id)"}}
+}

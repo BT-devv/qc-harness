@@ -1,0 +1,45 @@
+# Pam Context & Intelligence Policy
+context_policy:
+  truth_categories:
+    - VERIFIED_FACT
+    - REPORTED_FACT
+    - INFERENCE
+    - HYPOTHESIS
+    - UNKNOWN
+    - CONFLICT
+    - OUTDATED
+
+  response_depths:
+    QUICK:
+      sections:
+        - what_happened
+        - why_it_matters
+        - current_status
+        - action_required
+    STANDARD:
+      sections:
+        - summary
+        - background
+        - problem
+        - key_timeline
+        - current_status
+        - jira_requirement_coverage
+        - impact
+        - user_action
+        - sources
+    DEEP:
+      sections:
+        - full_history
+        - participant_roles
+        - business_rules
+        - requirement_evolution
+        - technical_qc_impact
+        - evidence_conflicts
+        - jira_status
+        - open_questions
+        - next_steps
+
+  surrounding_window_messages: 15
+  time_proximity_hours: 24
+  allow_external_ai: false
+  redact_sensitive_tokens: true

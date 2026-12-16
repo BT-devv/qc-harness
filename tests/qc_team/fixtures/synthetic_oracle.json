@@ -1,0 +1,20 @@
+{
+  "source_id": "SYNTHETIC-R1",
+  "kind": "REQUIREMENT",
+  "project_id": "GAMMA",
+  "uri": "fixture:qc-v3",
+  "locator": "rule:1",
+  "version": "fixture-v1",
+  "sha256": "09af1139c607640b1ef447682056d9f1e8d6f9267ed42c5104a5db526fc073f0",
+  "observed_at": "2026-10-25T16:56:31.909864+00:00",
+  "authority": "SYNTHETIC_TEST_CONTRACT",
+  "confidence": "HIGH",
+  "label": "VERIFIED_FACT",
+  "approval_status": "APPROVED",
+  "effective_at": "2026-10-25T16:56:31.909864+00:00",
+  "scope": [
+    "voucher"
+  ],
+  "supersedes": [],
+  "rule_ids": []
+}
