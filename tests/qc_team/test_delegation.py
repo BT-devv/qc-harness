@@ -46,7 +46,7 @@ class DelegationTests(unittest.TestCase):
                               claims_with_evidence=({"claim_id": "stacking", "value": task.project_id,
                                                      "source_refs": ("fixture:" + task.project_id,)},))
 
-        tasks = [envelope(str(i), p) for i, p in enumerate(("ALPHA", "GAMMA", "DELTA", "BETA_POS"))]
+        tasks = [envelope(str(i), p) for i, p in enumerate(("ALPHA", "GAMMA", "DELTA", "KAPPA"))]
         result = Orchestrator(max_workers=2, parallel_local=True).run(tasks, worker)
         self.assertEqual(result.mode, "THREADED_LOCAL")
         self.assertEqual(peak, 2)

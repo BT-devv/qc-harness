@@ -28,10 +28,10 @@ production_blacklist:
     - "api.example.com.vn"
     - "example.com.vn"
     - "prod.example.com"
-    # BETA POS PROD (BETA-POS/pos.*/docker-compose.beta-pos.yml, appsettings.BetaPos.json)
+    # KAPPA CLINIC PROD (KAPPA-CLINIC/pos.*/docker-compose.kappa-clinic.yml, appsettings.KappaClinic.json)
     - "pos.betaretail.com"
   regex_patterns:
-    - "^api\\.beta\\.pos\\.example\\.net$"
+    - "^api\\.kappa\\.clinic\\.example\\.net$"
     - "^.*\\.prod\\.example\\.com.*$"
     - "^.*-prod\\..*$"
     - "^.*production.*$"
@@ -83,8 +83,8 @@ approved_targets:
   # Nay dung dung hai host DEV ma AGENTS.md cua du an khai va suite dang dung.
   # STAGING bi bo han: Gamma chua co host STG nao duoc khai (xem allowed_envs: [DEV] trong
   # config/workspace.json). Co host STG thi them lai o CA HAI noi, dung them mot ben.
-  # Guard cua du an (VoucherSuite/envGuard.ts) phai BANG DUNG danh sach nay — co test canh o
-  # VoucherSuite/guard/host_guard.spec.ts.
+  # Guard cua du an (LibrarySuite/envGuard.ts) phai BANG DUNG danh sach nay — co test canh o
+  # LibrarySuite/guard/host_guard.spec.ts.
   GAMMA:
     DEV:
       confirmed_by: "Alex Nguyen (QC lead / PO)"
@@ -99,10 +99,10 @@ approved_targets:
       approved_tenants:
         - "tenant_gamma_dev_01"
 
-  BETA_POS:
+  KAPPA:
     DEV:
-      # Owner (QC lead Alex Nguyen) xác nhận 29/10/2026 — DEV thật của BETA POS.
-      # "betapos-dev.internal.example.com" là hostname không hợp lệ, đã gỡ.
+      # Owner (QC lead Alex Nguyen) xác nhận 29/10/2026 — DEV thật của KAPPA CLINIC.
+      # "kappaclinic-dev.internal.example.com" là hostname không hợp lệ, đã gỡ.
       confirmed_by: "Alex Nguyen (QC lead)"
       confirmed_at: "2026-10-29"
       hosts:
@@ -117,12 +117,12 @@ approved_targets:
     STAGING:
       # Lấy từ cấu hình deploy STG của dự án (rule host của reverse proxy), khớp cấu hình app.
       # Owner cho phép QC testing thông thường trên STAGING 29/10/2026.
-      # "betapos-stg.internal.example.com" không có trong cấu hình dự án, đã gỡ.
+      # "kappaclinic-stg.internal.example.com" không có trong cấu hình dự án, đã gỡ.
       confirmed_by: "Alex Nguyen (QC lead)"
       confirmed_at: "2026-10-29"
       hosts:
-        - "stg.beta.pos.example.net"
-        - "api.stg.beta.pos.example.net"
+        - "stg.kappa.clinic.example.net"
+        - "api.stg.kappa.clinic.example.net"
       schemes:
         - "https"
       ports:

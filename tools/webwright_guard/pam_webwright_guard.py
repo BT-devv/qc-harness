@@ -73,7 +73,7 @@ def _force(kwargs, browser_name):
         # Lop phu, chi Chromium: chan phan giai ten cho cac pattern suffix bieu dien duoc.
         args.append("--host-resolver-rules=MAP *.endpoint.example.com ~NOTFOUND,"
                     "MAP example.org ~NOTFOUND,MAP *.example.org ~NOTFOUND,"
-                    "MAP *.app.delta.example.com ~NOTFOUND,MAP *.beta.pos.example.net ~NOTFOUND")
+                    "MAP *.app.delta.example.com ~NOTFOUND,MAP *.kappa.clinic.example.net ~NOTFOUND")
         kwargs["args"] = args
     if browser_name == "firefox":
         prefs = dict(kwargs.get("firefox_user_prefs") or {})

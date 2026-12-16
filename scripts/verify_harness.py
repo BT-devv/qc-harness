@@ -176,7 +176,7 @@ def standalone(args, report):
         installed = shell([str(interpreter), '-m', 'pip', 'install', '--no-index', '--no-deps', str(wheel)])
         report.check(9, 'wheel installs with no dependencies and no network', installed.returncode == 0, installed.stderr[-300:])
         (base / 'projects' / 'Alpha' / 'Requirement').mkdir(parents=True)
-        (base / 'projects' / 'Beta' / 'Requirement').mkdir(parents=True)
+        (base / 'projects' / 'Kappa' / 'Requirement').mkdir(parents=True)
         (base / 'projects' / 'Alpha' / 'Requirement' / 'refund.md').write_text('# Hoàn tiền\nGiao dịch cho phép hoàn một phần.\n')
         cli = Cli(interpreter, base / 'acme', base)
         located = cli.raw('-c', 'import qc_harness; print(qc_harness.__file__)')
@@ -190,7 +190,7 @@ def standalone(args, report):
         report.check(9, 'doctor passes', doctor.get('status') == 'OK', doctor)
         evidence = base / 'evidence.log'
         evidence.write_text('observed: second refund accepted')
-        entry = lifecycle(cli, report, 'ALPHA', 'BETA', 'Retest lỗi hoàn tiền nhiều lần', 'Retest hoàn tiền hoàn nhiều lần trên giao dịch', 'ALPHA', 'lead', evidence)
+        entry = lifecycle(cli, report, 'ALPHA', 'KAPPA', 'Retest lỗi hoàn tiền nhiều lần', 'Retest hoàn tiền hoàn nhiều lần trên giao dịch', 'ALPHA', 'lead', evidence)
 
         gated = cli.raw('-m', 'qc_harness.execution', 'request', 'ALPHA', 'ALPHA-2', '--env', 'PRODUCTION', '--base-url', 'https://shop.example.com',
                         '--test-type', 'UI', '--suite', 'x.spec.ts', '--side-effects', 'NONE', '--agent', 'agent:x')
@@ -254,16 +254,16 @@ def deployment(args, report):
     closed = cli.pam('task', 'close', 'ALPHA-QR-DNTT-WALLET-20261102', '--outcome', 'PASSED_WITH_EVIDENCE', '--evidence', 'run:RUN-ALPHA-20261102T100417Z', '--actor', 'agent:a')
     report.check(4, 'a real PASSED run supports PASS', closed.get('status') == 'CLOSED' and closed['verification']['application_tested'], closed)
     report.check(5, 'a clean pass produces no candidate', closed.get('learning', {}).get('candidates') == [], closed.get('learning'))
-    cli.pam('task', 'open', '--project', 'BETA_POS', '--goal', 'Regression POS', '--task-id', 'BETAPOS-QCFIX', '--type', 'REGRESSION_TEST', '--rationale', 'acceptance', '--no-documents')
-    blocked = cli.pam('task', 'close', 'BETAPOS-QCFIX', '--outcome', 'BLOCKED', '--evidence', 'run:RUN-BETA_POS-20261029T090427Z', '--actor', 'agent:a')
+    cli.pam('task', 'open', '--project', 'KAPPA', '--goal', 'Regression đặt lịch', '--task-id', 'KPC-QCFIX', '--type', 'REGRESSION_TEST', '--rationale', 'acceptance', '--no-documents')
+    blocked = cli.pam('task', 'close', 'KPC-QCFIX', '--outcome', 'BLOCKED', '--evidence', 'run:RUN-KAPPA-20261029T090427Z', '--actor', 'agent:a')
     candidates = blocked.get('learning', {}).get('candidates', ())
     report.check(5, 'a real blocked run produces a process lesson candidate', len(candidates) == 1, blocked)
     if candidates:
         report.check(5, 'the candidate cites the run with its hash', cli.pam('memory', 'show', candidates[0]['entry_id'])['sources'][0]['state'] == 'FRESH')
     outside = cli.pam('task', 'open', '--project', 'ALPHA', '--goal', 'x', '--task-id', 'ALPHA-ACCEPT-2', '--type', 'SMOKE_TEST', '--rationale', 'a', '--no-documents')
-    cross = cli.pam('task', 'close', 'ALPHA-ACCEPT-2', '--outcome', 'INCONCLUSIVE', '--evidence', 'run:RUN-BETA_POS-20261029T090427Z')
+    cross = cli.pam('task', 'close', 'ALPHA-ACCEPT-2', '--outcome', 'INCONCLUSIVE', '--evidence', 'run:RUN-KAPPA-20261029T090427Z')
     report.check(8, "another project's run cannot be cited", 'RUN_NOT_FOUND' in str(cross.get('reason')), (outside.get('status'), cross))
-    foreign = cli.pam('task', 'close', 'ALPHA-ACCEPT-2', '--outcome', 'INCONCLUSIVE', '--evidence', str(REPO.parent / 'GAMMA-FNB' / 'README.md'))
+    foreign = cli.pam('task', 'close', 'ALPHA-ACCEPT-2', '--outcome', 'INCONCLUSIVE', '--evidence', str(REPO.parent / 'GAMMA-LIB' / 'README.md'))
     report.check(8, "another project's file cannot be cited", 'SOURCE_OUTSIDE_PROJECT' in str(foreign.get('reason')) or 'SOURCE_MISSING' in str(foreign.get('reason')), foreign)
     lifecycle(cli, report, 'ALPHA', 'GAMMA', 'Retest lỗi hoàn tiền nhiều lần', 'Retest hoàn tiền hoàn nhiều lần trên giao dịch', 'ALPHA', 'acceptance-reviewer', evidence)
     report.check(10, 'live task state is never written', not (REPO / '.pam' / 'pilots' / 'alpha' / 'tasks' / 'ALPHA-ACCEPT-1').exists()

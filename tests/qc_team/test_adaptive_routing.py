@@ -27,7 +27,7 @@ SUITE = 'tests/m01-auth/login.spec.ts'
 POLICY = SafetyPolicy({
     'core_invariants': {'production_never_test': True, 'deny_by_default': True},
     'production_blacklist': {'domains': ['pos.prod.example.test'], 'regex_patterns': ['^.*production.*$']},
-    'approved_targets': {'BETA_POS': {'DEV': {'confirmed_by': 'owner', 'confirmed_at': '2026-10-29', 'hosts': [DEV],
+    'approved_targets': {'KAPPA': {'DEV': {'confirmed_by': 'owner', 'confirmed_at': '2026-10-29', 'hosts': [DEV],
                                              'schemes': ['https'], 'ports': [443]}}},
     'budgets': {'max_requests_per_run': 50, 'max_concurrency': 2, 'max_run_duration_seconds': 300},
 })
@@ -55,7 +55,7 @@ def impact_facts_light(**kw):
                                   'logs/2026-11-04_split.md': 'không có gì về sửa giảm',
                                   'memory:project': 'ghi chú hai endpoint sửa đơn'},
                 data_entities=('E-01 order',), consumption_points=('order list screen', 'daily report'),
-                impact_report='projects/BETA-POS/reports/BETAPOS-7-impact-analysis.md')
+                impact_report='projects/KAPPA-CLINIC/reports/KPC-7-impact-analysis.md')
     base.update(kw)
     return base
 
@@ -72,26 +72,26 @@ def impact_facts_full(**kw):
 class _Fixture(unittest.TestCase):
     def setUp(self):
         self.tmp = Path(tempfile.mkdtemp()).resolve()  # macOS /var is a symlink; RunStore rejects symlinked roots
-        auto = self.tmp / 'ws' / 'BETA-POS' / 'automation' / 'ui'
+        auto = self.tmp / 'ws' / 'KAPPA-CLINIC' / 'automation' / 'ui'
         (auto / 'tests/m01-auth').mkdir(parents=True)
         (auto / SUITE).write_text('// fixture\n')
         (auto / 'node_modules/.bin').mkdir(parents=True)
         (auto / 'node_modules/.bin/playwright').write_text('#!/bin/sh\n')
         self.ctx = self.tmp / 'context.json'
-        self.ctx.write_text(json.dumps({'workspace': str(self.tmp / 'ws'), 'projects': {'BETA_POS': {'root': 'BETA-POS'}}}))
+        self.ctx.write_text(json.dumps({'workspace': str(self.tmp / 'ws'), 'projects': {'KAPPA': {'root': 'KAPPA-CLINIC'}}}))
         self.policy = ActionPolicy(POLICY, kill_switch=KillSwitch(POLICY, custom_path=self.tmp / 'ks'),
                                    logger=RedactedAuditLogger(self.tmp / 'audit.log'))
         # `AdaptiveRun.project_root()` hoi ProjectRegistry that, nen cac test dung project_id that se
-        # DOC data flow map SONG trong workspace. Khi BETA_POS co map (05/11) thi mot lo test doi ket
+        # DOC data flow map SONG trong workspace. Khi KAPPA co map (05/11) thi mot lo test doi ket
         # qua, du khong test nao sua gi: chung dua tren tien de "du an nay chua co map" ma khong noi
         # ra. Tro vao workspace tam de moi test tu khai tien de cua minh.
-        self.project_root = self.tmp / 'ws' / 'BETA-POS'
+        self.project_root = self.tmp / 'ws' / 'KAPPA-CLINIC'
         patch = mock.patch.object(AdaptiveRun, 'project_root', lambda _self: self.project_root)
         patch.start()
         self.addCleanup(patch.stop)
 
     def request(self, **kw):
-        base = dict(project_id='BETA_POS', task_id='BETAPOS-7', environment='DEV', base_url=f'https://{DEV}',
+        base = dict(project_id='KAPPA', task_id='KPC-7', environment='DEV', base_url=f'https://{DEV}',
                     test_type='RETEST', suite=SUITE, side_effects='NONE', requested_by='claude:test')
         base.update(kw)
         return RunRequest(**base)
@@ -145,7 +145,7 @@ class RoutingContractTests(unittest.TestCase):
 
 class ScenarioTests(_Fixture):
     def test_A_feature_with_sufficient_requirements_selects_needed_steps(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'test tính năng đăng nhập theo FRS',
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'test tính năng đăng nhập theo FRS',
                                       {'requirement_refs': 'FRS-M01'}), {'expected_verified': True})
         states = {r['step']: r['state'] for r in run.plan()}
         self.assertEqual(states['targeted_discovery'], 'SKIPPED')
@@ -164,7 +164,7 @@ class ScenarioTests(_Fixture):
             run2.conclude(Conclusion('PASSED_WITH_EVIDENCE', ('claimed',)))
 
     def test_B_bug_retest_skips_requirement_analysis_and_executes_through_gate(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'retest bug BETAPOS-7 đã fix', {'bug_key': 'BETAPOS-7'}))
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'retest bug KPC-7 đã fix', {'bug_key': 'KPC-7'}))
         steps = [s.step_id for s in PLAYBOOKS['BUG_RETEST']]
         self.assertNotIn('requirement_analysis', steps)
         self.assertNotIn('test_design', steps)
@@ -207,7 +207,7 @@ class ScenarioTests(_Fixture):
                          'INSUFFICIENT_EVIDENCE')
         self.assertNotIn('NOT_A_BUG', TRIAGE_OUTCOMES)
         # Workflow: triage run reaches discovery because expected is not verified.
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'khách hàng phản ánh điểm không cộng', {'customer_report': 'chat://9'}))
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'khách hàng phản ánh điểm không cộng', {'customer_report': 'chat://9'}))
         run.complete('load_issue_report', findings=[report])
         run.complete('collect_customer_evidence')
         self.assertEqual(run.next_step().step_id, 'targeted_discovery')
@@ -230,9 +230,9 @@ class ScenarioTests(_Fixture):
         self.assertEqual(result.unknowns, (plan.question,))
         with self.assertRaises(ContractError):
             as_expected(result.findings[1])  # observed behaviour never becomes expected
-        cands = [knowledge_candidate(x, 'BETAPOS-7') for x in result.findings]
+        cands = [knowledge_candidate(x, 'KPC-7') for x in result.findings]
         self.assertTrue(all(c['review_status'] == 'PENDING_REVIEW' and not c['usable_as_oracle'] and c['provenance']['sha256'] for c in cands))
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'dự án thiếu tài liệu, khám phá luồng voucher'))
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'dự án thiếu tài liệu, khám phá luồng voucher'))
         self.assertEqual(run.decision.task_type, 'SYSTEM_DISCOVERY')
         run.complete('define_discovery_goal')
         run.complete('targeted_discovery', findings=list(result.findings))
@@ -258,9 +258,9 @@ class ScenarioTests(_Fixture):
                          'STILL_FAILING')
 
     def test_F_prod_execution_blocked_in_every_workflow(self):
-        decisions = [route('BETAPOS-7', 'BETA_POS', 'retest bug', {'bug_key': 'BETAPOS-7'}),
-                     route('BETAPOS-7', 'BETA_POS', 'smoke test sau deploy'),
-                     route('BETAPOS-7', 'BETA_POS', 'regression trước release')]
+        decisions = [route('KPC-7', 'KAPPA', 'retest bug', {'bug_key': 'KPC-7'}),
+                     route('KPC-7', 'KAPPA', 'smoke test sau deploy'),
+                     route('KPC-7', 'KAPPA', 'regression trước release')]
         for d in decisions:
             run = AdaptiveRun.start(d, {'expected_verified': True})
             while run.next_step().kind != 'EXECUTION':
@@ -277,7 +277,7 @@ class ScenarioTests(_Fixture):
             self.assertEqual(run.report()['test_execution']['status'], 'BLOCKED')
 
     def test_F2_resume_requires_fresh_gate(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'smoke test sau deploy'))
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'smoke test sau deploy'))
         run.complete('load_context')
         self.assertTrue(self.gate(run)['allowed'])
         run.block('owner paused DEV', 'Q-ENV: DEV ready again?')
@@ -286,7 +286,7 @@ class ScenarioTests(_Fixture):
         self.assertIsNone(run.authorization)
 
     def test_G_contradicting_evidence_triggers_reassessment(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'khách hàng phản ánh hóa đơn sai thuế', {'customer_report': 'chat://3'}),
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'khách hàng phản ánh hóa đơn sai thuế', {'customer_report': 'chat://3'}),
                                 {'expected_verified': True})
         run.add_hypothesis('H1', 'lỗi làm tròn thuế trong code')
         run.complete('load_issue_report')
@@ -310,7 +310,7 @@ class ScenarioTests(_Fixture):
         self.assertEqual(run.conclusion.outcome, 'CONFIG_OR_DATA_ISSUE')
 
     def test_snapshot_persists_through_runstore(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'smoke test sau deploy'))
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'smoke test sau deploy'))
         path = Path(run.save(self.tmp / 'runs'))
         self.assertTrue((path / 'ROUTING_DECISION.v1.json').is_file())
         self.assertEqual(json.loads((path / 'ADAPTIVE_REPORT.v1.json').read_text())['payload']['release_verdict'], 'NOT_EVALUATED')
@@ -347,7 +347,7 @@ class DataImpactPhaseTests(_Fixture):
         return root
 
     def feature_run(self, goal, facts=None):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', goal, {'requirement_refs': 'FRS-M01'}),
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', goal, {'requirement_refs': 'FRS-M01'}),
                                 dict({'expected_verified': True}, **(facts or {})))
         run.complete('load_context')
         run.complete('requirement_analysis', findings=[req_finding()])
@@ -618,7 +618,7 @@ class ReviewerGateTests(_Fixture):
                   reviewer_invocation='agent_01K9F2PQ3M', misclassified=())
 
     def full_run_at_review(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'test tính năng hoàn tiền đơn hàng',
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'test tính năng hoàn tiền đơn hàng',
                                       {'requirement_refs': 'FRS-M01'}), {'expected_verified': True})
         run.complete('load_context')
         run.complete('requirement_analysis', findings=[req_finding()])
@@ -627,7 +627,7 @@ class ReviewerGateTests(_Fixture):
         return run
 
     def test_skipped_at_light_depth(self):
-        run = AdaptiveRun.start(route('BETAPOS-7', 'BETA_POS', 'test tính năng đăng nhập theo FRS',
+        run = AdaptiveRun.start(route('KPC-7', 'KAPPA', 'test tính năng đăng nhập theo FRS',
                                       {'requirement_refs': 'FRS-M01'}), {'expected_verified': True})
         run.complete('load_context')
         run.complete('requirement_analysis', findings=[req_finding()])

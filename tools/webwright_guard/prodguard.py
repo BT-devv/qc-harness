@@ -42,7 +42,7 @@ def _patterns(config_path=None):
     return _PATTERNS[key]
 
 
-# Nhan moi truong co the la nhan DAU TIEN: 'stg.beta.pos.example.net' (khong co dau cham truoc).
+# Nhan moi truong co the la nhan DAU TIEN: 'stg.kappa.clinic.example.net' (khong co dau cham truoc).
 ENV_LABEL = re.compile(r"(^|\.)(dev|stg)\.", re.I)
 
 _CONFIG = Path(__file__).resolve().parents[2] / "config" / "webwright-hosts.json"

@@ -11,7 +11,7 @@ from qc_harness.state import StateError, TaskStateStore
 
 from tests.harness.test_harness_flow import Base
 
-BOTH = frozenset({'ALPHA', 'BETA_POS'})
+BOTH = frozenset({'ALPHA', 'KAPPA'})
 
 
 class HandoffBase(Base):
@@ -267,21 +267,21 @@ class TwoProjectTests(HandoffBase):
     def test_open_and_close_in_two_projects(self):
         self.assertEqual(self.open()['handoff']['status'], 'CREATED')
         self.satisfy_phases()
-        self.assertEqual(self.open(project='BETA_POS', task_id='BETAPOS-1', inputs={'bug_key': 'BETAPOS-1'})['handoff']['status'], 'CREATED')
-        self.satisfy_phases('BETAPOS-1')
-        beta = TaskStateStore('BETA_POS')
+        self.assertEqual(self.open(project='KAPPA', task_id='KPC-1', inputs={'bug_key': 'KPC-1'})['handoff']['status'], 'CREATED')
+        self.satisfy_phases('KPC-1')
+        beta = TaskStateStore('KAPPA')
         self.assertEqual(([t['task_id'] for t in self.states.list_tasks()], [t['task_id'] for t in beta.list_tasks()]),
-                         (['ALPHA-100'], ['BETAPOS-1']))
-        run = self.run_record(project='BETA_POS', run_id='RUN-2', task_id='BETAPOS-1')
-        self.assertEqual(self.close('BETAPOS-1', evidence=[run])['handoff']['state_status'], 'DONE')
+                         (['ALPHA-100'], ['KPC-1']))
+        run = self.run_record(project='KAPPA', run_id='RUN-2', task_id='KPC-1')
+        self.assertEqual(self.close('KPC-1', evidence=[run])['handoff']['state_status'], 'DONE')
         self.assertEqual(self.states.load('ALPHA-100')['status'], 'OPEN')
         self.assertEqual(self.reconcile()['status'], 'OK')
 
     def test_default_ids_fit_the_store_for_every_jira_key(self):
-        result = service.open_task('Rà soát BETA POS', 'BETA_POS', task_type='GENERAL_QC_INVESTIGATION', rationale='r', with_documents=False,
+        result = service.open_task('Rà soát KAPPA CLINIC', 'KAPPA', task_type='GENERAL_QC_INVESTIGATION', rationale='r', with_documents=False,
                                    actor='agent:a', store=self.store)
         self.assertEqual((result['status'], result['handoff']['status']), ('OPEN', 'CREATED'))
-        self.assertTrue(result['task_id'].startswith('BETAPOS-'))
+        self.assertTrue(result['task_id'].startswith('KPC-'))
 
 
 class ExecutionTests(HandoffBase):
@@ -299,5 +299,5 @@ class ExecutionTests(HandoffBase):
         self.assertEqual(self.request('ALPHA', 'ALPHA-100').project_id, 'ALPHA')
 
     def test_run_without_task_state_still_reaches_the_gate(self):
-        self.assertIsNone(self.request('BETA_POS', 'BETAPOS-1'))
-        self.assertIsNone(self.request('BETA_POS', 'OTHER-1'))  # the gate, not the store, refuses a foreign task
+        self.assertIsNone(self.request('KAPPA', 'KPC-1'))
+        self.assertIsNone(self.request('KAPPA', 'OTHER-1'))  # the gate, not the store, refuses a foreign task

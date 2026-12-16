@@ -128,7 +128,7 @@ The suite is offline and hermetic. Tests marked `needs a live deployment` are sk
 ## Status
 
 0.3.0. Extracted from a QC agent used daily on real projects. Company data was removed and replaced with a
-fake demo profile (Acme, projects ALPHA/BETA/GAMMA/DELTA); `tests/test_no_private_data.py` and the commit hook
+fake demo profile (Acme, projects ALPHA/KAPPA/GAMMA/DELTA); `tests/test_no_private_data.py` and the commit hook
 keep it that way. See [ROADMAP.md](ROADMAP.md).
 
 ## License

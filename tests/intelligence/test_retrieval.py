@@ -69,14 +69,14 @@ class RetrievalTests(unittest.TestCase):
 
     def test_project_resolution(self):
         proj1 = resolve_project_from_context("spaces/DEMOSPC0001", "nội dung chung")
-        proj2 = resolve_project_from_context("spaces/unknown", "kiểm tra lỗi giá trị kho bên beta pos")
+        proj2 = resolve_project_from_context("spaces/unknown", "kiểm tra lỗi đặt lịch khám bên kappa clinic")
         self.assertEqual(proj1, "ALPHA")
-        self.assertEqual(proj2, "BETA_POS")
+        self.assertEqual(proj2, "KAPPA")
 
     def test_jira_key_extraction(self):
-        text = "Xem vé https://jira.example.com/browse/GMX-431 và GMX-432 với BETAPOS-301 nhé"
+        text = "Xem vé https://jira.example.com/browse/GMX-431 và GMX-432 với KPC-301 nhé"
         keys = extract_jira_keys(text)
-        self.assertEqual(keys, ["BETAPOS-301", "GMX-431", "GMX-432"])
+        self.assertEqual(keys, ["GMX-431", "GMX-432", "KPC-301"])  # trả về đã sắp xếp
 
     def test_thread_retrieval_and_timeline(self):
         msgs = self.retriever.get_thread_messages("spaces/s1/threads/t1")

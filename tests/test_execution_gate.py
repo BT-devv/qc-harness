@@ -20,10 +20,10 @@ FIXTURES = Path(__file__).resolve().parent / "fixtures" / "alpha_1505"
 HOST = "api.alpha.stg.example.test"
 URL = f"https://{HOST}"
 SUITE = "functional/web/tests/smoke_readonly.spec.ts"
-BETA_DEV = "pos.dev.example.test"
-BETA_STG_API = "api.stg.beta.example.test"
-BETA_UI_SUITE = "tests/m01-auth/login.spec.ts"
-BETA_API_SUITE = "api/smoke.json"
+KAPPA_DEV = "pos.dev.example.test"
+KAPPA_STG_API = "api.stg.kappa.example.test"
+KAPPA_UI_SUITE = "tests/m01-auth/login.spec.ts"
+KAPPA_API_SUITE = "api/smoke.json"
 
 POLICY = SafetyPolicy({
     "core_invariants": {"production_never_test": True, "deny_by_default": True},
@@ -31,9 +31,9 @@ POLICY = SafetyPolicy({
     "approved_targets": {
         "ALPHA": {"STAGING": {"hosts": [HOST, "alpha-nostg.example.test"], "schemes": ["https"], "ports": [443]},
                   "DEV": {"hosts": ["api.dev.example.test"], "schemes": ["https"], "ports": [443]}},
-        "BETA_POS": {"DEV": {"confirmed_by": "owner", "confirmed_at": "2026-10-29", "hosts": [BETA_DEV],
+        "KAPPA": {"DEV": {"confirmed_by": "owner", "confirmed_at": "2026-10-29", "hosts": [KAPPA_DEV],
                             "schemes": ["https"], "ports": [443]},
-                    "STAGING": {"confirmed_by": "owner", "confirmed_at": "2026-10-29", "hosts": [BETA_STG_API],
+                    "STAGING": {"confirmed_by": "owner", "confirmed_at": "2026-10-29", "hosts": [KAPPA_STG_API],
                                 "schemes": ["https"], "ports": [443]}}},
     "budgets": {"max_requests_per_run": 50, "max_concurrency": 2, "max_run_duration_seconds": 300},
 })
@@ -58,11 +58,11 @@ class ExecutionTests(unittest.TestCase):
         auto = ws / "Alpha" / "Automation"
         (auto / "functional/web/tests").mkdir(parents=True)
         (auto / SUITE).write_text("// smoke\n")
-        beta = ws / "BETA-POS" / "automation" / "ui"
+        beta = ws / "KAPPA-CLINIC" / "automation" / "ui"
         (beta / "tests/m01-auth").mkdir(parents=True)
         (beta / "api").mkdir()
-        (beta / BETA_UI_SUITE).write_text("// login\n")
-        (beta / BETA_API_SUITE).write_text(json.dumps({"steps": [
+        (beta / KAPPA_UI_SUITE).write_text("// login\n")
+        (beta / KAPPA_API_SUITE).write_text(json.dumps({"steps": [
             {"id": "API-01", "method": "GET", "path": "/health", "expect_status": 200},
             {"id": "API-02", "method": "POST", "path": "/api/customers", "expect_status": 201,
              "side_effects": "CREATES_TEST_DATA", "headers": {"Authorization": "Bearer ${PAM_TEST_TOKEN}"},
@@ -73,7 +73,7 @@ class ExecutionTests(unittest.TestCase):
         self.beta_auto = beta
         self.ctx = self.tmp / "context.json"
         self.ctx.write_text(json.dumps({"workspace": str(ws), "projects": {
-            "ALPHA": {"root": "Alpha"}, "BETA_POS": {"root": "BETA-POS"}}}))
+            "ALPHA": {"root": "Alpha"}, "KAPPA": {"root": "KAPPA-CLINIC"}}}))
         self._old = os.environ.get("PAM_PILOT_ROOT")
         os.environ["PAM_PILOT_ROOT"] = str(self.tmp / "pilots")
         self.store = TaskStateStore("ALPHA", self.ctx)
@@ -94,8 +94,8 @@ class ExecutionTests(unittest.TestCase):
         return RunRequest(**base)
 
     def beta(self, **kw):
-        base = dict(project_id="BETA_POS", task_id="BETAPOS-1", environment="DEV", base_url=f"https://{BETA_DEV}",
-                    test_type="UI", suite=BETA_UI_SUITE, side_effects="NONE", requested_by="claude:test")
+        base = dict(project_id="KAPPA", task_id="KPC-1", environment="DEV", base_url=f"https://{KAPPA_DEV}",
+                    test_type="UI", suite=KAPPA_UI_SUITE, side_effects="NONE", requested_by="claude:test")
         base.update(kw)
         return RunRequest(**base)
 
@@ -115,8 +115,8 @@ class ExecutionTests(unittest.TestCase):
     def test_routine_api_and_crud_on_confirmed_staging_allowed_without_grant(self):
         for tt, se in (("API", "NONE"), ("CRUD", "CREATES_TEST_DATA"), ("RETEST", "MODIFIES_TEST_DATA"),
                        ("E2E", "CREATES_TEST_DATA"), ("REGRESSION", "NONE")):
-            r = self.gate(self.beta(environment="STAGING", base_url=f"https://{BETA_STG_API}", runner="http",
-                                   suite=BETA_API_SUITE, test_type=tt, side_effects=se), record={}, ap=self.real_policy)
+            r = self.gate(self.beta(environment="STAGING", base_url=f"https://{KAPPA_STG_API}", runner="http",
+                                   suite=KAPPA_API_SUITE, test_type=tt, side_effects=se), record={}, ap=self.real_policy)
             self.assertTrue(r.allowed, (tt, r.reasons))
 
     def test_shared_state_needs_grant_and_destructive_denied(self):
@@ -137,8 +137,8 @@ class ExecutionTests(unittest.TestCase):
                    {"environment": "DEV", "base_url": "https://api.dev.example.test"}):
             self.assertIn("ENVIRONMENT", self.failed(self.gate(self.req(**kw))))
         for kw in ({"environment": "PROD", "base_url": "https://prod.example.test"},
-                   {"base_url": "https://betapos-dev.internal.example.com"},
-                   {"base_url": f"https://{BETA_STG_API}"}):  # STG host declared as DEV
+                   {"base_url": "https://kappaclinic-dev.internal.example.com"},
+                   {"base_url": f"https://{KAPPA_STG_API}"}):  # STG host declared as DEV
             r = self.gate(self.beta(**kw), record={}, ap=self.real_policy)
             self.assertFalse(r.allowed, kw)
             self.assertIn("HOST", self.failed(r), kw)
@@ -154,7 +154,7 @@ class ExecutionTests(unittest.TestCase):
 
     def test_suite_must_stay_inside_automation_dir_and_runner_must_exist(self):
         self.assertIn("SUITE", self.failed(self.gate(self.beta(suite="../../../etc/passwd"), record={})))
-        self.assertIn("SUITE", self.failed(self.gate(self.beta(suite=BETA_API_SUITE), record={})))  # not a .ts
+        self.assertIn("SUITE", self.failed(self.gate(self.beta(suite=KAPPA_API_SUITE), record={})))  # not a .ts
         (self.beta_auto / "node_modules/.bin/playwright").unlink()
         self.assertIn("RUNNER", self.failed(self.gate(self.beta(), record={})))
 
@@ -163,7 +163,7 @@ class ExecutionTests(unittest.TestCase):
         self.assertIn("AUTHORIZATION", self.failed(self.gate(self.beta(), record={}, ap=self.real_policy)))
 
     def test_task_must_belong_to_project(self):
-        self.assertEqual(self.failed(self.gate(self.req(task_id="BETAPOS-1"))), {"PROJECT"})
+        self.assertEqual(self.failed(self.gate(self.req(task_id="KPC-1"))), {"PROJECT"})
         self.assertIn("PROJECT", self.failed(self.gate(self.beta(task_id="ALPHA-1"), record={})))
 
     # ---- execution path ----
@@ -190,10 +190,10 @@ class ExecutionTests(unittest.TestCase):
         run = run_external_request(self.beta(), None, run_id="RUN-UI1", policy=POLICY,
                                    action_policy=self.real_policy, context_path=self.ctx, popen=fake_run)
         self.assertEqual(run["state"], "PASSED", run)
-        self.assertEqual(seen["env"]["BASE_URL"], f"https://{BETA_DEV}")
+        self.assertEqual(seen["env"]["BASE_URL"], f"https://{KAPPA_DEV}")
         self.assertEqual(seen["cwd"], str(self.beta_auto.resolve()))
         self.assertIn("--workers=2", seen["cmd"])
-        self.assertIn(BETA_UI_SUITE, seen["cmd"])
+        self.assertIn(KAPPA_UI_SUITE, seen["cmd"])
         self.assertEqual([c["status"] for c in run["cases"]], ["PASSED"])
         self.assertIn("raw/playwright-report.json", run["evidence"])
 
@@ -212,16 +212,16 @@ class ExecutionTests(unittest.TestCase):
             sent.append((ctx.http_method, ctx.target_url, decision.reason_code, step))
             return {"status": 200 if ctx.http_method == "GET" else 201, "body": b"{}"}
 
-        run = run_external_request(self.beta(environment="STAGING", base_url=f"https://{BETA_STG_API}", runner="http",
-                                            test_type="API", suite=BETA_API_SUITE, side_effects="CREATES_TEST_DATA"),
+        run = run_external_request(self.beta(environment="STAGING", base_url=f"https://{KAPPA_STG_API}", runner="http",
+                                            test_type="API", suite=KAPPA_API_SUITE, side_effects="CREATES_TEST_DATA"),
                                    None, run_id="RUN-API1", policy=POLICY, action_policy=self.real_policy,
                                    context_path=self.ctx, transport=transport)
         self.assertEqual(run["state"], "PASSED", run)
         self.assertEqual([(m, u, r) for m, u, r, _ in sent],
-                         [("GET", f"https://{BETA_STG_API}/health", "QC_ROUTINE_PERMITTED"),
-                          ("POST", f"https://{BETA_STG_API}/api/customers", "QC_ROUTINE_PERMITTED")])
+                         [("GET", f"https://{KAPPA_STG_API}/health", "QC_ROUTINE_PERMITTED"),
+                          ("POST", f"https://{KAPPA_STG_API}/api/customers", "QC_ROUTINE_PERMITTED")])
         self.assertEqual(sent[1][3]["json"], {"name": "QC test"})
-        report = (RunRecord("BETA_POS", "RUN-API1").raw / "api-report.json").read_text()
+        report = (RunRecord("KAPPA", "RUN-API1").raw / "api-report.json").read_text()
         self.assertNotIn("Bearer", report)  # headers never written to evidence
 
     def test_api_step_to_shared_state_is_blocked_without_grant(self):
@@ -229,7 +229,7 @@ class ExecutionTests(unittest.TestCase):
         suite.write_text(json.dumps({"steps": [{"id": "CFG-01", "method": "PUT", "path": "/api/settings",
                                                 "side_effects": "MUTATES_SHARED_STATE"}]}))
         sent = []
-        run = run_external_request(self.beta(environment="STAGING", base_url=f"https://{BETA_STG_API}", runner="http",
+        run = run_external_request(self.beta(environment="STAGING", base_url=f"https://{KAPPA_STG_API}", runner="http",
                                             test_type="API", suite="api/shared.json"),
                                    None, run_id="RUN-API2", policy=POLICY, action_policy=self.real_policy,
                                    context_path=self.ctx, transport=lambda *a: sent.append(a))

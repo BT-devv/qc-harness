@@ -139,7 +139,7 @@ class MockB2BDatabase:
             return res
 
     def create_order(self, customer_id: str, sku: str, qty: int, payment_method: str = "WALLET") -> Tuple[bool, Optional[str], Optional[Dict[str, Any]]]:
-        """Customer order creation mimicking Alpha B2B."""
+        """Customer order creation mimicking Alpha Coffee."""
         with self._lock:
             if not customer_id or not sku or qty <= 0:
                 return False, "ERR_INVALID_ORDER_DATA", None
@@ -598,7 +598,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alpha B2B - Đăng Nhập</title>
+    <title>Alpha Coffee - Đăng Nhập</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f4f6f8; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
         .card { background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); width: 100%; max-width: 360px; }
@@ -613,7 +613,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 </head>
 <body>
     <div class="card">
-        <h2>Alpha B2B Portal</h2>
+        <h2>Alpha Coffee Portal</h2>
         <form id="loginForm">
             <div class="form-group">
                 <label>Tài khoản</label>
@@ -997,7 +997,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
     <div class="container">
         <div class="header">
             <div>
-                <h1 style="margin: 0; font-size: 1.5rem;">Hàng Chờ Soạn - Kho Alpha B2B</h1>
+                <h1 style="margin: 0; font-size: 1.5rem;">Hàng Chờ Soạn - Kho Alpha Coffee</h1>
                 <p style="margin: 4px 0 0 0; color: #64748b;">Nhân viên kho: <strong>WH_PICKER_01</strong></p>
             </div>
             <div>
@@ -1164,7 +1164,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Nhập Kho Hàng Hóa - Alpha B2B</title>
+    <title>Nhập Kho Hàng Hóa - Alpha Coffee</title>
     <style>
         body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 2rem; }}
         .card {{ max-width: 600px; margin: 0 auto; background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }}
@@ -1334,7 +1334,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bộ Lọc Đơn Hàng - Alpha B2B</title>
+    <title>Bộ Lọc Đơn Hàng - Alpha Coffee</title>
     <style>
         body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 2rem; }}
         .card {{ max-width: 800px; margin: 0 auto; background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }}
@@ -1418,7 +1418,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Đăng Ký Nhà Cung Cấp - Alpha B2B</title>
+    <title>Đăng Ký Nhà Cung Cấp - Alpha Coffee</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 2rem; }
         .card { max-width: 600px; margin: 0 auto; background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }
@@ -1492,7 +1492,7 @@ class MockB2BHandler(BaseHTTPRequestHandler):
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Điều Phối Xuất Kho - Alpha B2B</title>
+    <title>Điều Phối Xuất Kho - Alpha Coffee</title>
     <style>
         body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; padding: 2rem; }
         .card { max-width: 600px; margin: 0 auto; background: white; padding: 1.5rem; border-radius: 8px; border: 1px solid #e2e8f0; }

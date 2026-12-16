@@ -12,7 +12,7 @@ from qc_harness.qc_team.routing import AdaptiveRun, route
 from qc_harness.sync import connect, record_run_history, save_space
 
 NOW = datetime(2026, 10, 29, 9, 0, tzinfo=timezone.utc)
-RA, RX, LA = 'spaces/ALPHAA', 'spaces/ALPHAX', 'spaces/LAMA'
+RA, RX, LA = 'spaces/ALPHAA', 'spaces/ALPHAX', 'spaces/LYRA'
 SOURCES = '''projects:
   ALPHA:
     jira_key: "ALPHA"
@@ -22,7 +22,7 @@ SOURCES = '''projects:
   GAMMA:
     jira_key: "GMX"
     spaces:
-      - "spaces/LAMA"
+      - "spaces/LYRA"
   EMPTY:
     jira_key: "DLT"
     spaces: []

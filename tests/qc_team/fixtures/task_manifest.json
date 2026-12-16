@@ -1,7 +1,7 @@
 {
   "task_id": "DEMO-FEATURE_TEST",
   "project_id": "GAMMA",
-  "project_root": "/srv/acme/projects/GAMMA-FNB",
+  "project_root": "/srv/acme/projects/GAMMA-LIB",
   "jira_project_key": "GMX",
   "goal": "Synthetic fixture: bounded voucher behavior",
   "task_type": "FEATURE_TEST",

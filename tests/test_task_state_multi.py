@@ -17,7 +17,7 @@ from qc_harness.state.__main__ import main as state_cli
 from qc_harness.state import ProjectError, StateConflict, StateError, TaskStateStore
 from tests.test_task_state import _make_workspace
 
-BOTH = frozenset({"ALPHA", "BETA_POS"})
+BOTH = frozenset({"ALPHA", "KAPPA"})
 
 
 def _race_update(ctx_path, pilot_root, project, task_id, agent, barrier, out):
@@ -66,7 +66,7 @@ class Base(unittest.TestCase):
         self.addCleanup(shutil.rmtree, self.tmp, True)
         self.ctx = _make_workspace(self.tmp)
         spec = json.loads(self.ctx.read_text(encoding="utf-8"))
-        spec["projects"]["BETA_POS"]["subtrees"] = ["Document"]
+        spec["projects"]["KAPPA"]["subtrees"] = ["Document"]
         self.ctx.write_text(json.dumps(spec), encoding="utf-8")
         self.ws = self.tmp / "ws"
         self.pilots = self.ws / "pam/runtime/.pam/pilots"
@@ -75,7 +75,7 @@ class Base(unittest.TestCase):
             patcher.start()
             self.addCleanup(patcher.stop)
         self.store = TaskStateStore("ALPHA", self.ctx)
-        self.beta = TaskStateStore("BETA_POS", self.ctx)
+        self.beta = TaskStateStore("KAPPA", self.ctx)
 
     def run_all(self, target, argsets):
         ctx = multiprocessing.get_context("fork")
@@ -150,9 +150,9 @@ class MultiTaskTests(Base):
         self.assertFalse((self.store.root / "tasks").exists())
 
     def test_symlinked_task_directory_rejected(self):
-        self.beta.create_task("BETAPOS-1", "beta", "a")
+        self.beta.create_task("KPC-1", "beta", "a")
         (self.store.root / "tasks").mkdir(parents=True)
-        (self.store.root / "tasks" / "ALPHA-1").symlink_to(self.beta.task_dir("BETAPOS-1"))
+        (self.store.root / "tasks" / "ALPHA-1").symlink_to(self.beta.task_dir("KPC-1"))
         with self.assertRaises(ProjectError):
             self.store.create_task("ALPHA-1", "x", "a")
         with self.assertRaises(ProjectError):
@@ -179,7 +179,7 @@ class MultiTaskTests(Base):
     def test_unreadable_task_is_reported_not_hidden(self):
         self.store.create_task("ALPHA-1", "one", "a")
         for name, body in (("ALPHA-2", "{not json"),
-                           ("ALPHA-3", json.dumps({"schema": "qc_harness.task_state.v2", "project_id": "BETA_POS", "task_id": "ALPHA-3"})),
+                           ("ALPHA-3", json.dumps({"schema": "qc_harness.task_state.v2", "project_id": "KAPPA", "task_id": "ALPHA-3"})),
                            ("ALPHA-4", json.dumps({"schema": "qc_harness.task_state.v2", "project_id": "ALPHA", "task_id": "ALPHA-5"}))):
             (self.store.root / "tasks" / name).mkdir()
             (self.store.root / "tasks" / name / "state.json").write_text(body, encoding="utf-8")
@@ -229,9 +229,9 @@ class RootSlotTests(Base):
 
     def test_slot_cannot_take_an_id_from_tasks(self):
         other = self.beta
-        other.create_task("BETAPOS-1", "beta", "a")
+        other.create_task("KPC-1", "beta", "a")
         with self.assertRaises(StateConflict):
-            other.create("BETAPOS-1", "again", "b")
+            other.create("KPC-1", "again", "b")
         self.assertFalse((other.root / "state.json").exists())
 
     def test_fields_an_older_writer_left_are_kept(self):
@@ -293,9 +293,9 @@ class LifecycleTests(Base):
 
 class TwoProjectTests(Base):
     def test_task_ids_belong_to_one_project(self):
-        self.assertEqual(self.beta.create_task("BETAPOS-1", "jira key", "a")["project_id"], "BETA_POS")
-        self.assertEqual(self.beta.create_task("BETA_POS-1", "project id", "a")["project_id"], "BETA_POS")
-        for store, foreign in ((self.store, "BETAPOS-1"), (self.store, "BETA_POS-1"), (self.beta, "ALPHA-1")):
+        self.assertEqual(self.beta.create_task("KPC-1", "jira key", "a")["project_id"], "KAPPA")
+        self.assertEqual(self.beta.create_task("KAPPA-1", "project id", "a")["project_id"], "KAPPA")
+        for store, foreign in ((self.store, "KPC-1"), (self.store, "KAPPA-1"), (self.beta, "ALPHA-1")):
             with self.assertRaises(ProjectError):
                 store.create_task(foreign, "x", "a")
             with self.assertRaises(ProjectError):
@@ -304,16 +304,16 @@ class TwoProjectTests(Base):
 
     def test_listing_shows_only_the_own_project(self):
         self.store.create_task("ALPHA-1", "r", "a")
-        self.beta.create_task("BETAPOS-1", "h", "a")
+        self.beta.create_task("KPC-1", "h", "a")
         self.assertEqual([t["task_id"] for t in self.store.list_tasks()], ["ALPHA-1"])
-        self.assertEqual([t["task_id"] for t in self.beta.list_tasks()], ["BETAPOS-1"])
+        self.assertEqual([t["task_id"] for t in self.beta.list_tasks()], ["KPC-1"])
         self.assertNotEqual(self.store.root, self.beta.root)
 
     def test_sources_stay_allowlisted_per_project(self):
-        self.assertEqual(self.beta.create_task("BETAPOS-1", "h", "a", ["BETA-POS/Document/frs.md", "jira:BETAPOS-1"])["version"], 1)
+        self.assertEqual(self.beta.create_task("KPC-1", "h", "a", ["KAPPA-CLINIC/Document/frs.md", "jira:KPC-1"])["version"], 1)
         self.store.create_task("ALPHA-1", "r", "a")
-        for store, task, ref in ((self.store, "ALPHA-1", "BETA-POS/Document/frs.md"), (self.store, "ALPHA-1", "jira:BETAPOS-1"),
-                                 (self.beta, "BETAPOS-1", "Alpha/Requirement/spec.md"), (self.beta, "BETAPOS-1", "jira:ALPHA-1")):
+        for store, task, ref in ((self.store, "ALPHA-1", "KAPPA-CLINIC/Document/frs.md"), (self.store, "ALPHA-1", "jira:KPC-1"),
+                                 (self.beta, "KPC-1", "Alpha/Requirement/spec.md"), (self.beta, "KPC-1", "jira:ALPHA-1")):
             version = store.load(task)["version"]
             with self.assertRaises(ProjectError):
                 store.update(task, version, "a", append={"source_refs": [ref]})
@@ -321,21 +321,21 @@ class TwoProjectTests(Base):
                 store.create_task(task + "x", "y", "a", [ref])
 
     def test_artifact_of_another_project_rejected(self):
-        self.beta.create_task("BETAPOS-1", "h", "a")
+        self.beta.create_task("KPC-1", "h", "a")
         self.store.create_task("ALPHA-1", "r", "a")
-        path = self.beta.task_dir("BETAPOS-1") / "notes.md"
+        path = self.beta.task_dir("KPC-1") / "notes.md"
         path.write_text("x\n", encoding="utf-8")
         with self.assertRaises(ProjectError):
             self.store.update("ALPHA-1", 1, "a", artifacts=[(os.path.relpath(path, self.ws), "a")])
 
     def test_two_projects_written_in_parallel_stay_apart(self):
         self.store.create_task("ALPHA-1", "r", "a")
-        self.beta.create_task("BETAPOS-1", "h", "a")
+        self.beta.create_task("KPC-1", "h", "a")
         steps = 8
         got = self.run_all(_steady_writer, [("ALPHA", "ALPHA-1", "alpha-a", steps), ("ALPHA", "ALPHA-1", "alpha-b", steps),
-                                            ("BETA_POS", "BETAPOS-1", "beta-a", steps), ("BETA_POS", "BETAPOS-1", "beta-b", steps)])
+                                            ("KAPPA", "KPC-1", "beta-a", steps), ("KAPPA", "KPC-1", "beta-b", steps)])
         self.assertEqual(len(got), 4)
-        for store, task, prefix in ((self.store, "ALPHA-1", "alpha-"), (self.beta, "BETAPOS-1", "beta-")):
+        for store, task, prefix in ((self.store, "ALPHA-1", "alpha-"), (self.beta, "KPC-1", "beta-")):
             state = store.load(task)
             done = [c["step"] for c in state["completed_steps"]]
             self.assertEqual(state["version"], 1 + 2 * steps)
@@ -372,11 +372,11 @@ class CliTests(Base):
 
 class GateStaysSeparateTests(Base):
     def test_enabling_task_state_does_not_open_the_environment_record(self):
-        for project in ("alpha", "beta_pos"):
+        for project in ("alpha", "kappa"):
             (self.pilots / project).mkdir(parents=True, exist_ok=True)
             (self.pilots / project / "environments.json").write_text('{"owner_confirmed": true}', encoding="utf-8")
         self.assertEqual(gate.load_environment_record("ALPHA"), {"owner_confirmed": True})
-        self.assertEqual(gate.load_environment_record("BETA_POS"), {})
+        self.assertEqual(gate.load_environment_record("KAPPA"), {})
 
 
 if __name__ == "__main__":

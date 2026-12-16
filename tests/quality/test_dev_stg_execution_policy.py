@@ -23,8 +23,8 @@ from qc_harness.quality.safety.registry import EnvironmentRegistry
 
 DEV_UI = "https://pos.dev.app.delta.example.com"
 DEV_API = "https://api.pos.dev.app.delta.example.com"
-STG_UI = "https://stg.beta.pos.example.net"
-STG_API = "https://api.stg.beta.pos.example.net"
+STG_UI = "https://stg.kappa.clinic.example.net"
+STG_API = "https://api.stg.kappa.clinic.example.net"
 
 
 class DevStgPolicyTests(unittest.TestCase):
@@ -36,24 +36,24 @@ class DevStgPolicyTests(unittest.TestCase):
                                logger=RedactedAuditLogger(self.tmp / "audit.log"))
 
     def ctx(self, url, env="DEV", method="GET", action=ActionType.HTTP_REQUEST, **kw):
-        return ActionContext(project_id="BETA_POS", target_env=env, target_url=url, http_method=method,
+        return ActionContext(project_id="KAPPA", target_env=env, target_url=url, http_method=method,
                              action_type=action, **kw)
 
     # ---- config ----
     def test_config_hosts(self):
-        targets = self.policy.approved_targets["BETA_POS"]
+        targets = self.policy.approved_targets["KAPPA"]
         self.assertEqual(set(targets["DEV"]["hosts"]), {"pos.dev.app.delta.example.com", "api.pos.dev.app.delta.example.com"})
-        self.assertEqual(set(targets["STAGING"]["hosts"]), {"stg.beta.pos.example.net", "api.stg.beta.pos.example.net"})
+        self.assertEqual(set(targets["STAGING"]["hosts"]), {"stg.kappa.clinic.example.net", "api.stg.kappa.clinic.example.net"})
         text = DEFAULT_POLICY_PATH.read_text(encoding="utf-8")
-        for fake in ("betapos-dev.internal.example.com", "betapos-stg.internal.example.com"):
+        for fake in ("kappaclinic-dev.internal.example.com", "kappaclinic-stg.internal.example.com"):
             self.assertNotIn(f'- "{fake}"', text)
 
     def test_environment_resolution_from_endpoint(self):
         reg = EnvironmentRegistry(self.policy)
-        self.assertEqual(reg.resolve_environment("BETA_POS", "pos.dev.app.delta.example.com"), EnvironmentType.DEV)
-        self.assertEqual(reg.resolve_environment("BETA_POS", "api.stg.beta.pos.example.net"), EnvironmentType.STAGING)
-        self.assertEqual(reg.resolve_environment("BETA_POS", "pos.app.delta.example.com"), EnvironmentType.UNKNOWN)
-        self.assertEqual(reg.resolve_environment("BETA_POS", "pos.example.com.vn"), EnvironmentType.PRODUCTION)
+        self.assertEqual(reg.resolve_environment("KAPPA", "pos.dev.app.delta.example.com"), EnvironmentType.DEV)
+        self.assertEqual(reg.resolve_environment("KAPPA", "api.stg.kappa.clinic.example.net"), EnvironmentType.STAGING)
+        self.assertEqual(reg.resolve_environment("KAPPA", "pos.app.delta.example.com"), EnvironmentType.UNKNOWN)
+        self.assertEqual(reg.resolve_environment("KAPPA", "pos.example.com.vn"), EnvironmentType.PRODUCTION)
         self.assertEqual(reg.resolve_environment("ALPHA", "pos.dev.app.delta.example.com"), EnvironmentType.UNKNOWN)
 
     # ---- routine QC: no grant ----
@@ -75,7 +75,7 @@ class DevStgPolicyTests(unittest.TestCase):
                 self.assertTrue(d.is_allowed, (env, method, se, d.reason_code))
 
     def test_evidence_capture_allowed(self):
-        d = self.ap.evaluate(ActionContext(project_id="BETA_POS", target_env="DEV", action_type=ActionType.STORAGE_WRITE))
+        d = self.ap.evaluate(ActionContext(project_id="KAPPA", target_env="DEV", action_type=ActionType.STORAGE_WRITE))
         self.assertTrue(d.is_allowed, d.reason_code)
 
     def test_risk_classification(self):
@@ -90,8 +90,8 @@ class DevStgPolicyTests(unittest.TestCase):
     # ---- high risk: approval path still enforced ----
     def test_high_risk_needs_grant(self):
         for ctx in (self.ctx(DEV_API + "/api/settings", method="PUT", side_effects="MUTATES_SHARED_STATE"),
-                    ActionContext(project_id="BETA_POS", target_env="DEV", action_type=ActionType.DB_WRITE),
-                    ActionContext(project_id="BETA_POS", target_env="STAGING", action_type=ActionType.CLI_COMMAND)):
+                    ActionContext(project_id="KAPPA", target_env="DEV", action_type=ActionType.DB_WRITE),
+                    ActionContext(project_id="KAPPA", target_env="STAGING", action_type=ActionType.CLI_COMMAND)):
             d = self.ap.evaluate(ctx)
             self.assertEqual((d.status, d.reason_code), (DecisionStatus.NEEDS_APPROVAL, "APPROVAL_REQUIRED"))
 
@@ -102,7 +102,7 @@ class DevStgPolicyTests(unittest.TestCase):
         ap = ActionPolicy(self.policy, kill_switch=KillSwitch(self.policy, custom_path=self.kill_path),
                           logger=RedactedAuditLogger(self.tmp / "audit2.log"), approval_verifier=issuer.verifier)
         url = DEV_API + "/api/settings"
-        grant = issuer.issue_grant(issuer="human:qc-lead", project_id="BETA_POS", target_env="DEV", tenant_id="tenant_beta_dev_01",
+        grant = issuer.issue_grant(issuer="human:qc-lead", project_id="KAPPA", target_env="DEV", tenant_id="tenant_beta_dev_01",
                                    action_type="HTTP_REQUEST", target_url=url, run_id="run-1", http_method="PUT",
                                    policy_version=self.policy.version)
         ok = ap.evaluate(self.ctx(url, method="PUT", side_effects="MUTATES_SHARED_STATE", approval_grant=grant,
@@ -118,8 +118,8 @@ class DevStgPolicyTests(unittest.TestCase):
             (self.ctx("https://pos.example.com.vn", env="DEV"), "PRODUCTION_ENVIRONMENT"),
             (self.ctx(DEV_UI, env="PRODUCTION"), "PRODUCTION_ENVIRONMENT"),
             (self.ctx("https://pos.app.delta.example.com", env="DEV"), "UNKNOWN_ENVIRONMENT"),  # real PROD-like host, not approved
-            (self.ctx("https://betapos-dev.internal.example.com", env="DEV"), "FAKE_STAGING_HOSTNAME"),
-            (self.ctx("https://betapos-stg.internal.example.com", env="STAGING"), "FAKE_STAGING_HOSTNAME"),
+            (self.ctx("https://kappaclinic-dev.internal.example.com", env="DEV"), "FAKE_STAGING_HOSTNAME"),
+            (self.ctx("https://kappaclinic-stg.internal.example.com", env="STAGING"), "FAKE_STAGING_HOSTNAME"),
             (self.ctx(STG_API, env="DEV"), "FAKE_STAGING_HOSTNAME"),  # STG endpoint declared as DEV
             (self.ctx(DEV_UI, env="UAT"), "UNKNOWN_ENVIRONMENT"),
             (self.ctx("http://pos.dev.app.delta.example.com"), "SCHEME_NOT_ALLOWED"),
@@ -154,11 +154,11 @@ class DevStgPolicyTests(unittest.TestCase):
 
     # ---- QC team preflight: no documentary approval needed for DEV/STG ----
     def test_preflight_ready_on_dev_without_approval_ref(self):
-        pf = Preflight("run-1", "s-1", "BETAPOS-1", "BETA_POS", "DEV", DEV_UI, "tenant_beta_dev_01", "b1", "qc",
+        pf = Preflight("run-1", "s-1", "KPC-1", "KAPPA", "DEV", DEV_UI, "tenant_beta_dev_01", "b1", "qc",
                        "flags", "schema", "selectors", "fixture:data", "sandbox",
                        {k: "VERIFIED" for k in PREFLIGHT_CHECKS}, ("src",),
                        datetime.now(timezone.utc).isoformat(), verified_nonproduction=True)
-        ctx = ActionContext(project_id="BETA_POS", target_env="DEV", target_url=DEV_UI, tenant_id="tenant_beta_dev_01",
+        ctx = ActionContext(project_id="KAPPA", target_env="DEV", target_url=DEV_UI, tenant_id="tenant_beta_dev_01",
                             test_account_role="qc", run_id="run-1", action_type=ActionType.BROWSER_NAVIGATE)
         self.assertTrue(preflight_gate(pf, "s-1", action_policy=self.ap, action_context=ctx).allowed)
         prod = replace(pf, base_url="https://pos.app.delta.example.com")

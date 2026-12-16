@@ -54,7 +54,7 @@ class TestClassifier(unittest.TestCase):
 
     def test_p4_p5_ten_mien_dung_chung_khong_nhan_la_production(self):
         for h in ("pos.app.delta.example.com", "storage.app.delta.example.com",
-                  "api.beta.pos.example.net", "identity.beta.pos.example.net"):
+                  "api.kappa.clinic.example.net", "identity.kappa.clinic.example.net"):
             self.assertEqual(prodguard.classify_host(h, ALPHA_STG), prodguard.PROD, h)
 
     def test_bay_1_nhan_dev_stg_khong_bi_chan_nham(self):
@@ -63,8 +63,8 @@ class TestClassifier(unittest.TestCase):
             self.assertFalse(prodguard.is_prod_host(h), h)
 
     def test_bay_2_nhan_o_dau_chuoi(self):
-        # 'stg.beta.pos.example.net' khong co dau cham truoc nhan => regex /\.(dev|stg)\./ bo sot.
-        for h in ("stg.beta.pos.example.net", "dev.beta.pos.example.net"):
+        # 'stg.kappa.clinic.example.net' khong co dau cham truoc nhan => regex /\.(dev|stg)\./ bo sot.
+        for h in ("stg.kappa.clinic.example.net", "dev.kappa.clinic.example.net"):
             self.assertFalse(prodguard.is_prod_host(h), h)
 
     def test_host_stg_da_khai_la_allowed(self):

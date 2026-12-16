@@ -32,11 +32,11 @@
   },
   "extra_jira_prefixes": [
     "PROJ",
-    "BETAHRM"
+    "ZETAEVT"
   ],
   "projects": {
     "ALPHA": {
-      "display_name": "Alpha B2B & WMS",
+      "display_name": "Alpha Coffee Wholesale",
       "jira_key": "ALPHA",
       "doc_root": "Alpha",
       "spaces": [
@@ -48,11 +48,11 @@
       "components": [
         "Order Management",
         "Payment",
-        "WMS"
+        "Warehouse"
       ],
       "jira_registry": true,
       "text_patterns": [
-        "\\b(alpha|b2b|wms)\\b"
+        "\\b(alpha|b2b|wholesale)\\b"
       ],
       "host_rules": {
         "STAGING": ".stg."
@@ -72,26 +72,26 @@
     },
     "GAMMA": {
       "aliases": [
-        "GAMMA-FNB",
+        "GAMMA-LIB",
         "GMX"
       ],
-      "display_name": "Gamma F&B POS",
+      "display_name": "Gamma Library System",
       "jira_key": "GMX",
-      "doc_root": "GAMMA-FNB",
+      "doc_root": "GAMMA-LIB",
       "spaces": [
         "spaces/DEMOSPC0005",
         "spaces/DEMOSPC0006"
       ],
       "components": [
-        "POS Terminal",
-        "MiniApp",
-        "Voucher"
+        "Catalogue",
+        "Borrowing",
+        "Member App"
       ],
       "jira_registry": true,
       "text_patterns": [
-        "\\b(gamma|gmx|đồ\\s*uống|món\\s*ăn)\\b"
+        "\\b(gamma|gmx|mượn\\s*sách|trả\\s*sách)\\b"
       ],
-      "automation_dir": "VoucherSuite",
+      "automation_dir": "LibrarySuite",
       "allowed_envs": [
         "DEV"
       ],
@@ -100,48 +100,48 @@
       },
       "task_state": true
     },
-    "BETA_POS": {
+    "KAPPA": {
       "aliases": [
-        "BETA-POS",
-        "BETAPOS"
+        "KAPPA-CLINIC",
+        "KPC"
       ],
-      "display_name": "Beta Retail POS",
-      "jira_key": "BETAPOS",
-      "doc_root": "BETA-POS",
+      "display_name": "Kappa Clinic Booking",
+      "jira_key": "KPC",
+      "doc_root": "KAPPA-CLINIC",
       "spaces": [
         "spaces/DEMOSPC0007",
         "spaces/DEMOSPC0008"
       ],
       "components": [
-        "Inventory",
+        "Appointments",
         "Report",
         "Billing"
       ],
       "jira_registry": true,
       "text_patterns": [
-        "\\b(beta\\s*pos|betapos|giá\\s*trị\\s*kho|tồn\\s*kho|phiếu\\s*nhập|kiểm\\s*kê)\\b"
+        "\\b(kappa\\s*clinic|kpc|lịch\\s*khám|đặt\\s*lịch|phòng\\s*khám|bác\\s*sĩ)\\b"
       ],
       "automation_dir": "automation/ui",
       "task_state": true
     },
-    "BETA_HRM": {
+    "ZETA": {
       "aliases": [
-        "BETA HRM",
-        "BETAHRM"
+        "ZETA EVENTS",
+        "ZETAEVT"
       ],
-      "display_name": "Beta HRM & Operations",
-      "jira_key": "BHR",
-      "doc_root": "BETA HRM",
+      "display_name": "Zeta Event Ticketing",
+      "jira_key": "ZET",
+      "doc_root": "ZETA EVENTS",
       "spaces": [
         "spaces/DEMOSPC0010"
       ],
       "components": [
-        "Timesheet",
-        "Commission"
+        "Ticketing",
+        "Check-in"
       ],
       "jira_registry": true,
       "text_patterns": [
-        "\\b(beta\\s*hrm|chấm\\s*công|hoa\\s*hồng)\\b"
+        "\\b(zeta\\s*events|soát\\s*vé|vé\\s*sự\\s*kiện)\\b"
       ]
     },
     "DELTA": {
@@ -167,7 +167,7 @@
         "WEB-PORTAL"
       ]
     },
-    "BETA_LOYALTY": {
+    "THETA": {
       "automation_dir": "Automation",
       "task_state": true
     },
@@ -182,15 +182,15 @@
       ],
       "jira_registry": true
     },
-    "FNB": {
-      "display_name": "Demo FnB Solutions",
-      "jira_key": "FNB",
+    "VOYA": {
+      "display_name": "Demo Voyage Agency",
+      "jira_key": "VOYA",
       "spaces": [
         "spaces/DEMOSPC0019",
         "spaces/DEMOSPC0020"
       ],
       "components": [
-        "POS Engine"
+        "Booking Engine"
       ],
       "jira_registry": true
     },
@@ -209,27 +209,27 @@
   "multi_project_spaces": {
     "spaces/DEMOSPC0016": [
       "ALPHA",
-      "BETA_POS"
+      "KAPPA"
     ],
     "spaces/DEMOSPC0015": [
       "ALPHA",
-      "BETA_POS",
+      "KAPPA",
       "GAMMA"
     ],
     "spaces/DEMOSPC0012": [
       "ALPHA",
-      "BETA_POS",
+      "KAPPA",
       "GAMMA",
       "OMEGA"
     ],
     "spaces/DEMOSPC0013": [
       "ALPHA",
-      "BETA_POS",
+      "KAPPA",
       "GAMMA"
     ],
     "spaces/DEMOSPC0014": [
       "ALPHA",
-      "BETA_POS",
+      "KAPPA",
       "GAMMA"
     ]
   },
@@ -255,7 +255,7 @@
     "users/000000000000000000004": {
       "name": "Evan Vo",
       "email": "evan.vo@example.com",
-      "role": "Backend Developer (Alpha / BETA)",
+      "role": "Backend Developer (Alpha / Kappa)",
       "is_current_user": false
     },
     "users/000000000000000000005": {
@@ -279,13 +279,13 @@
     "users/000000000000000000008": {
       "name": "Chris Le",
       "email": "chris.le@example.com",
-      "role": "Developer (BETA POS)",
+      "role": "Developer (KAPPA CLINIC)",
       "is_current_user": false
     },
     "users/000000000000000000009": {
       "name": "Ivy Mai",
       "email": "ivy.mai@example.com",
-      "role": "Project Lead (BETA POS)",
+      "role": "Project Lead (KAPPA CLINIC)",
       "is_current_user": false
     },
     "users/000000000000000000010": {

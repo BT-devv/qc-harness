@@ -105,7 +105,7 @@ class AcmeProfileCompatibilityTests(unittest.TestCase):
         self.ws = workspace.load()
 
     def test_aliases(self):
-        for alias, project in (('GAMMA-FNB', 'GAMMA'), ('GMX', 'GAMMA'), ('BETA-POS', 'BETA_POS'), ('BETA HRM', 'BETA_HRM'),
+        for alias, project in (('GAMMA-LIB', 'GAMMA'), ('GMX', 'GAMMA'), ('KAPPA-CLINIC', 'KAPPA'), ('ZETA EVENTS', 'ZETA'),
                                ('DLT', 'DELTA'), ('WEB-PORTAL', 'WEB_PORTAL')):
             self.assertEqual(self.ws.resolve(alias), project)
 
@@ -118,19 +118,19 @@ class AcmeProfileCompatibilityTests(unittest.TestCase):
         self.assertEqual(gate.PROJECT_ALLOWED_ENVS,
                          {'ALPHA': {'STAGING'}, 'GAMMA': {'DEV'}})
         self.assertEqual(gate.AUTOMATION_DIRS,
-                         {'ALPHA': 'Automation', 'BETA_POS': 'automation/ui', 'GAMMA': 'VoucherSuite',
-                          'BETA_LOYALTY': 'Automation'})
+                         {'ALPHA': 'Automation', 'KAPPA': 'automation/ui', 'GAMMA': 'LibrarySuite',
+                          'THETA': 'Automation'})
 
     def test_jira_keys_keep_the_registry_value(self):
         from qc_harness.state.projects import jira_key
         self.assertEqual(jira_key('GAMMA'), 'GMX')
-        self.assertEqual(jira_key('BETA_HRM'), 'BETAHRM')
+        self.assertEqual(jira_key('ZETA'), 'ZETAEVT')
         self.assertEqual(jira_key('WEB_PORTAL'), 'WEB_PORTAL')
 
     def test_task_state_opens_only_to_the_approved_projects(self):
         from qc_harness.state.projects import ENV_RECORD_PROJECTS, PILOT_PROJECTS
-        # Rollout 2026-11-05: + GAMMA, + BETA_LOYALTY. Them du an thi sua day, dung noi long assert.
-        self.assertEqual(PILOT_PROJECTS, frozenset({'ALPHA', 'BETA_POS', 'GAMMA', 'BETA_LOYALTY'}))
+        # Rollout 2026-11-05: + GAMMA, + THETA. Them du an thi sua day, dung noi long assert.
+        self.assertEqual(PILOT_PROJECTS, frozenset({'ALPHA', 'KAPPA', 'GAMMA', 'THETA'}))
         self.assertEqual(ENV_RECORD_PROJECTS, frozenset({'ALPHA'}))
 
     def test_jira_domain_and_secret_location(self):
@@ -140,8 +140,8 @@ class AcmeProfileCompatibilityTests(unittest.TestCase):
 
     def test_space_map_is_consistent_and_fixes_earlier_drift(self):
         self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0004'), 'ALPHA')       # [Alpha][Dashboard]
-        self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0008'), 'BETA_POS')     # [BETA][Dashboard]
-        self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0009'), 'BETA_LOYALTY')
+        self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0008'), 'KAPPA')     # [KAPPA][Dashboard]
+        self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0009'), 'THETA')
         self.assertEqual(self.ws.project_for_space('spaces/DEMOSPC0014'), 'GENERAL')
         self.assertEqual(self.ws.project_for_space('spaces/unknown'), 'GENERAL')
 

@@ -39,49 +39,49 @@
     "assignee": "Dana Pham",
     "issue_type": "Dev Task"
   },
-  "BETAPOS-301": {
-    "key": "BETAPOS-301",
-    "project_key": "BETAPOS",
+  "KPC-301": {
+    "key": "KPC-301",
+    "project_key": "KPC",
     "summary": "Demo issue 6",
     "status": "In Review / Staging",
     "assignee": "Dana Pham",
     "issue_type": "Story"
   },
-  "BETAPOS-302": {
-    "key": "BETAPOS-302",
-    "project_key": "BETAPOS",
+  "KPC-302": {
+    "key": "KPC-302",
+    "project_key": "KPC",
     "summary": "Demo issue 7",
     "status": "Closed / Production",
     "assignee": "Dana Pham",
     "issue_type": "Bug"
   },
-  "BETAPOS-303": {
-    "key": "BETAPOS-303",
-    "project_key": "BETAPOS",
+  "KPC-303": {
+    "key": "KPC-303",
+    "project_key": "KPC",
     "summary": "Demo issue 8",
     "status": "Open",
     "assignee": "Dana Pham",
     "issue_type": "Story"
   },
-  "BETAPOS-304": {
-    "key": "BETAPOS-304",
-    "project_key": "BETAPOS",
+  "KPC-304": {
+    "key": "KPC-304",
+    "project_key": "KPC",
     "summary": "Demo issue 9",
     "status": "Open",
     "assignee": "Dana Pham",
     "issue_type": "Task"
   },
-  "BETAPOS-305": {
-    "key": "BETAPOS-305",
-    "project_key": "BETAPOS",
+  "KPC-305": {
+    "key": "KPC-305",
+    "project_key": "KPC",
     "summary": "Demo issue 10",
     "status": "Open",
     "assignee": "Dana Pham",
     "issue_type": "Bug"
   },
-  "BETAPOS-306": {
-    "key": "BETAPOS-306",
-    "project_key": "BETAPOS",
+  "KPC-306": {
+    "key": "KPC-306",
+    "project_key": "KPC",
     "summary": "Demo issue 11",
     "status": "Open",
     "assignee": "Dana Pham",

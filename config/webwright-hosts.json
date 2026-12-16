@@ -23,7 +23,7 @@
     ],
     "unless_labelled": [
       "(^|\\.)app\\.delta\\.example\\.com$",
-      "(^|\\.)beta\\.pos\\.example\\.net$"
+      "(^|\\.)kappa\\.clinic\\.example\\.net$"
     ],
     "_note": "absolute: khop la PROD. unless_labelled: chi PROD khi host KHONG mang nhan .dev./.stg. (ten mien dung chung PROD va DEV/STG)."
   }

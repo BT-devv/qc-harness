@@ -73,9 +73,9 @@ class JiraIntegrationTests(unittest.TestCase):
         self.assertIsNotNone(gamma_map)
         self.assertEqual(gamma_map.jira_project_key, "GMX")
 
-        beta_map = get_mapping_by_project_id("BETA_POS")
+        beta_map = get_mapping_by_project_id("KAPPA")
         self.assertIsNotNone(beta_map)
-        self.assertEqual(beta_map.jira_project_key, "BETAPOS")
+        self.assertEqual(beta_map.jira_project_key, "KPC")
 
         # Resolve from space
         direct = resolve_project_from_space_and_text("spaces/DEMOSPC0005")
@@ -133,8 +133,8 @@ class JiraIntegrationTests(unittest.TestCase):
         # 2. Completed ticket from cache
         rec_closed = adapter.reconcile_candidate(
             title="Phiếu chuyển kho",
-            text="Vé BETAPOS-302 đã chuyển kho xong",
-            project_id="BETA_POS"
+            text="Vé KPC-302 đã chuyển kho xong",
+            project_id="KAPPA"
         )
         self.assertEqual(rec_closed["status"], ReconciliationStatus.COMPLETED.value)
 
@@ -208,7 +208,7 @@ class JiraIntegrationTests(unittest.TestCase):
         score = compute_string_similarity(s1, s2)
         self.assertGreater(score, 0.7)
 
-        s3 = "Tối ưu hóa tải trang POS"
+        s3 = "Tối ưu hóa tải trang đặt lịch"
         score_diff = compute_string_similarity(s1, s3)
         self.assertLess(score_diff, 0.2)
 

@@ -107,7 +107,7 @@ Bộ test chạy offline, cô lập. Test ghi `needs a live deployment` sẽ đ�
 ## Trạng thái
 
 0.3.0, tách ra từ một QC agent dùng hằng ngày trên dự án thật. Dữ liệu công ty đã được bỏ và thay bằng profile
-demo giả (Acme, dự án ALPHA/BETA/GAMMA/DELTA); test `test_no_private_data` và hook commit canh việc đó.
+demo giả (Acme, dự án ALPHA/KAPPA/GAMMA/DELTA); test `test_no_private_data` và hook commit canh việc đó.
 Xem [ROADMAP.md](ROADMAP.md).
 
 ## License

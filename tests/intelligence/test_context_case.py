@@ -69,12 +69,12 @@ class ContextCaseModelTests(unittest.TestCase):
     def test_search_cases_by_keyword(self):
         case1 = ContextCase(
             case_id="case_01",
-            canonical_title="BETA POS Inventory Report",
-            project_id="BETA_POS",
+            canonical_title="Kappa Clinic Booking Report",
+            project_id="KAPPA",
             source_conversations=["spaces/1"],
             source_messages=["m1"],
             problem_statement="Lỗi filter không nhận",
-            business_background="Kiểm kê kho hàng"
+            business_background="Đặt lịch khám"
         )
         case2 = ContextCase(
             case_id="case_02",
@@ -83,12 +83,12 @@ class ContextCaseModelTests(unittest.TestCase):
             source_conversations=["spaces/2"],
             source_messages=["m2"],
             problem_statement="Tối ưu query tải danh mục",
-            business_background="Vận hành cửa hàng F&B"
+            business_background="Vận hành thư viện"
         )
         self.repo.save_case(case1)
         self.repo.save_case(case2)
 
-        results = self.repo.search_cases("Inventory")
+        results = self.repo.search_cases("Booking")
         self.assertEqual(len(results), 1)
         self.assertEqual(results[0].case_id, "case_01")
 

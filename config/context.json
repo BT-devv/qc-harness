@@ -2,12 +2,12 @@
   "workspace": ".",
   "approved_roots": [
     "projects/Alpha",
-    "projects/GAMMA-FNB",
-    "projects/BETA-POS",
-    "projects/BETA HRM",
+    "projects/GAMMA-LIB",
+    "projects/KAPPA-CLINIC",
+    "projects/ZETA EVENTS",
     "projects/Delta",
     "projects/Web-Portal",
-    "projects/BETA-Loyalty"
+    "projects/THETA-Fitness"
   ],
   "approved_files": [],
   "external_ai_allowed": false,
@@ -33,7 +33,7 @@
       "files": []
     },
     "GAMMA": {
-      "root": "projects/GAMMA-FNB",
+      "root": "projects/GAMMA-LIB",
       "subtrees": [
         "Requirement",
         "TestCase"
@@ -42,8 +42,8 @@
       "governance_files": [],
       "files": []
     },
-    "BETA_POS": {
-      "root": "projects/BETA-POS",
+    "KAPPA": {
+      "root": "projects/KAPPA-CLINIC",
       "subtrees": [
         "Requirement",
         "Document",
@@ -54,8 +54,8 @@
       "baseline_files": [],
       "governance_files": []
     },
-    "BETA_HRM": {
-      "root": "projects/BETA HRM",
+    "ZETA": {
+      "root": "projects/ZETA EVENTS",
       "subtrees": [
         "Requirement",
         "TestCase"
@@ -84,8 +84,8 @@
       "governance_files": [],
       "files": []
     },
-    "BETA_LOYALTY": {
-      "root": "projects/BETA-Loyalty",
+    "THETA": {
+      "root": "projects/THETA-Fitness",
       "subtrees": [
         "Requirement",
         "TestCase",

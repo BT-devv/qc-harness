@@ -17,15 +17,15 @@ from qc_harness.state import ProjectError, StateConflict, StateError, TaskStateS
 
 def _make_workspace(tmp: Path) -> Path:
     ws = tmp / "ws"
-    for root in ("Alpha/Requirement", "Alpha/Codebase", "BETA-POS/Document", "pam/runtime/.pam/pilots/alpha"):
+    for root in ("Alpha/Requirement", "Alpha/Codebase", "KAPPA-CLINIC/Document", "pam/runtime/.pam/pilots/alpha"):
         (ws / root).mkdir(parents=True)
     (ws / "Alpha/Requirement/spec.md").write_text("rule v1\n", encoding="utf-8")
     (ws / "Alpha/AGENTS.md").write_text("rules\n", encoding="utf-8")
     (ws / "Alpha/Codebase/app.ts").write_text("code\n", encoding="utf-8")
-    (ws / "BETA-POS/Document/frs.md").write_text("beta\n", encoding="utf-8")
+    (ws / "KAPPA-CLINIC/Document/frs.md").write_text("beta\n", encoding="utf-8")
     (ws / "pam/runtime/.pam/pilots/alpha/context.md").write_text("generated\n", encoding="utf-8")
     ctx = {"workspace": str(ws), "projects": {
-        "ALPHA": {"root": "Alpha", "subtrees": ["Requirement"]}, "BETA_POS": {"root": "BETA-POS"}}}
+        "ALPHA": {"root": "Alpha", "subtrees": ["Requirement"]}, "KAPPA": {"root": "KAPPA-CLINIC"}}}
     path = tmp / "context.json"
     path.write_text(json.dumps(ctx), encoding="utf-8")
     return path
@@ -129,13 +129,13 @@ class TaskStateTests(unittest.TestCase):
 
     def test_other_project_data_is_rejected(self):
         with self.assertRaises(ProjectError):
-            self.store.update("ALPHA-1", 1, "codex", append={"source_refs": ["BETA-POS/Document/frs.md"]})
+            self.store.update("ALPHA-1", 1, "codex", append={"source_refs": ["KAPPA-CLINIC/Document/frs.md"]})
         with self.assertRaises(ProjectError):
-            self.store.update("ALPHA-1", 1, "codex", append={"source_refs": ["jira:BETAPOS-307"]})
+            self.store.update("ALPHA-1", 1, "codex", append={"source_refs": ["jira:KPC-307"]})
         with self.assertRaises(ProjectError):
-            self.store.create("BETAPOS-307", "x", "codex")
+            self.store.create("KPC-307", "x", "codex")
         with mock.patch("qc_harness.state.projects.PILOT_PROJECTS", frozenset({"ALPHA"})), self.assertRaises(ProjectError):
-            TaskStateStore("BETA-POS", self.ctx)
+            TaskStateStore("KAPPA-CLINIC", self.ctx)
         self.assertEqual(resolve_project("alpha", self.ctx), "ALPHA")
         self.assertEqual(self.store.load("ALPHA-1")["version"], 1)
 

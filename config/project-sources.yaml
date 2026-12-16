@@ -1,7 +1,7 @@
 # Acme Project Sources & Knowledge Registry
 projects:
   ALPHA:
-    name: "Alpha B2B & Core"
+    name: "Alpha Coffee Wholesale"
     jira_key: "ALPHA"
     approved_root: "projects/Alpha"
     spaces:
@@ -16,9 +16,9 @@ projects:
       qc: "Gary Do"
 
   GAMMA:
-    name: "Gamma F&B POS & MiniApp"
+    name: "Gamma Library System & App"
     jira_key: "GMX"
-    approved_root: "projects/GAMMA-FNB"
+    approved_root: "projects/GAMMA-LIB"
     spaces:
       - "spaces/DEMOSPC0005"
       - "spaces/DEMOSPC0006"
@@ -27,10 +27,10 @@ projects:
       pm_po: "Alex Nguyen"
       qc: "Gary Do"
 
-  BETA_POS:
-    name: "Beta Retail POS"
-    jira_key: "BETAPOS"
-    approved_root: "projects/BETA-POS"
+  KAPPA:
+    name: "Kappa Clinic Booking"
+    jira_key: "KPC"
+    approved_root: "projects/KAPPA-CLINIC"
     spaces:
       - "spaces/DEMOSPC0007"
       - "spaces/DEMOSPC0008"
@@ -41,17 +41,17 @@ projects:
       qc: "Gary Do"
       po: "Alex Nguyen"
 
-  BETA_LOYALTY:
-    name: "Beta Loyalty App & CMS"
-    jira_key: "BETALOYAL"
-    approved_root: "projects/BETA-Loyalty"
+  THETA:
+    name: "Theta Fitness Membership App & CMS"
+    jira_key: "THETAFIT"
+    approved_root: "projects/THETA-Fitness"
     spaces:
       - "spaces/DEMOSPC0009"
 
-  BETA_HRM:
-    name: "BETA HRM & Internal Operations"
-    jira_key: "BETAHRM"
-    approved_root: "projects/BETA HRM"
+  ZETA:
+    name: "Zeta Event Ticketing"
+    jira_key: "ZETAEVT"
+    approved_root: "projects/ZETA EVENTS"
     spaces:
       - "spaces/DEMOSPC0010"
     key_roles:
