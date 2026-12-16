@@ -6,8 +6,10 @@
 
 ```sh
 git clone <this repo> qc-harness && cd qc-harness
-python3 -m pip install -e .          # Python 3.9+, no third-party dependency
-python3 examples/demo/run_demo.py    # optional: 10-minute tour on a fake app
+python3 -m venv .venv && . .venv/bin/activate
+python -m pip install --upgrade pip  # needed: pip < 21.3 (macOS system Python 3.9) cannot install this
+python -m pip install -e .           # Python 3.9+, no third-party dependency
+python examples/demo/run_demo.py     # optional: 10-minute tour on a fake app
 ```
 
 ## 2. Create your deployment (once per team or per person)
@@ -85,7 +87,7 @@ python3 -m qc_harness.security.leak .            # run it any time
 
 ## Tiếng Việt
 
-1. **Cài:** `python3 -m pip install -e .` trong thư mục repo; thử `python3 examples/demo/run_demo.py`.
+1. **Cài:** trong thư mục repo: `python3 -m venv .venv && . .venv/bin/activate`, `python -m pip install --upgrade pip` (pip cũ của Python 3.9 trên macOS không cài được), rồi `python -m pip install -e .`; thử `python3 examples/demo/run_demo.py`.
 2. **Tạo deployment** (thư mục riêng, ngoài repo): `qc-harness init … --env <ID>:STG=<host> --prod-pattern '<regex>'`.
    Host không có nhãn môi trường hoặc giống production bị từ chối. Sửa `config/tracker-workflow.md`
    cho đúng tracker. Secret để ở `~/.qc-harness-secrets/`, không bao giờ trong config.

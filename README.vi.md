@@ -32,6 +32,7 @@ Cần Python 3.9+. Không có dependency ngoài.
 
 ```sh
 git clone <repo này> qc-harness && cd qc-harness
+python3 -m venv .venv && . .venv/bin/activate && python -m pip install --upgrade pip
 pip install -e .
 
 # tạo deployment (deny-by-default) cho dự án của bạn

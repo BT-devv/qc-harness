@@ -32,6 +32,7 @@ Requires Python 3.9+. No third-party dependencies.
 
 ```sh
 git clone <this repo> qc-harness && cd qc-harness
+python3 -m venv .venv && . .venv/bin/activate && python -m pip install --upgrade pip
 pip install -e .
 
 # create a deployment (deny-by-default) for your own projects
